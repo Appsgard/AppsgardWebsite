@@ -32,6 +32,8 @@ const paths = {
   external: '<path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
   arrow: '<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',
   scale: '<path d="M12 3.5v17M7 20.5h10M4 7.5h16M6.5 7.5 3.5 14a3 3 0 0 0 6 0zM17.5 7.5l-3 6.5a3 3 0 0 0 6 0z"/>',
+  cube: '<path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/>',
+  cards: '<rect x="3" y="6.5" width="11" height="15" rx="1.8" transform="rotate(-8 8.5 14)"/><rect x="10" y="3" width="11" height="15" rx="1.8"/><path d="M15.5 8.2v4.6M13.2 10.5h4.6"/>',
   accessibility: '<circle cx="12" cy="4.5" r="1.8"/><path d="M4.5 8.5 12 10l7.5-1.5M12 10v4.5M12 14.5 9 21M12 14.5l3 6.5"/>',
 };
 

@@ -823,3 +823,65 @@
 .product-row__media .logo-plate {
   width: min(100%, 420px);
 }
+
+/* --------------------------------------------------------------------------
+   Projets d'atelier (page Produits)
+   -------------------------------------------------------------------------- */
+
+.lab-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-5);
+}
+
+.lab-card h3 {
+  font-size: var(--fs-h4);
+}
+
+.lab-card .card__text {
+  margin-top: var(--s-3);
+}
+
+.lab-card__note {
+  margin-top: var(--s-3);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.lab-card__foot {
+  margin-top: auto;
+  padding-top: var(--s-5);
+  display: grid;
+  gap: var(--s-4);
+}
+
+.lab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lab-tags li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}

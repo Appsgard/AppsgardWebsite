@@ -8,6 +8,7 @@ import { breadcrumbLd } from "../components/layout.mjs";
 import { pageHero, cta, sectionHead, statusBadge, badge } from "../components/blocks.mjs";
 import { productMark } from "../components/marks.mjs";
 import { productMedia } from "../components/visuals.mjs";
+import { labProjects } from "../data/lab.mjs";
 
 const c = {
   title: { fr: "Produits — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard", en: "Products — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard" },
@@ -20,6 +21,12 @@ const c = {
   lead: {
     fr: "Sport amateur, collectivités, joueurs sur Windows, recherche en orchestration : chaque produit Appsgard répond à un besoin précis et garde son identité propre.",
     en: "Grassroots sport, local authorities, Windows gamers, orchestration research: each Appsgard product meets a specific need and keeps its own identity.",
+  },
+  labEyebrow: { fr: "L'atelier", en: "The workshop" },
+  labTitle: { fr: "Projets d'atelier", en: "Workshop projects" },
+  labText: {
+    fr: "À côté des produits, des projets plus personnels nous servent de terrain d'essai : 3D temps réel, applications mobiles, outils pour joueurs. Ils ne sont pas commercialisés.",
+    en: "Alongside our products, more personal projects serve as a proving ground: real-time 3D, mobile apps, tools for gamers. They are not sold.",
   },
   statusTitle: { fr: "Où en est chaque produit ?", en: "Where does each product stand?" },
   statusText: {
@@ -65,6 +72,31 @@ export function page(lang) {
             </article>`
           )}
         </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="lab-title">
+      <div class="wrap">
+        ${sectionHead({ eyebrow: t(c.labEyebrow, lang), title: t(c.labTitle, lang), text: t(c.labText, lang), layout: "split", id: "lab-title" })}
+        <ul class="grid grid--3 lab-grid" role="list">
+          ${labProjects.map(
+            (l, i) => html`<li class="card card--quiet lab-card reveal reveal--d${i + 1}">
+              <div class="lab-card__top">
+                <div class="icon-tile">${icon(l.icon)}</div>
+                ${badge(l.status.kind, t(l.status.label, lang))}
+              </div>
+              <p class="card__kicker">${t(l.kicker, lang)}</p>
+              <h3>${t(l.name, lang)}</h3>
+              <p class="card__text">${t(l.text, lang)}</p>
+              ${l.note ? html`<p class="lab-card__note">${t(l.note, lang)}</p>` : ""}
+              <div class="lab-card__foot">
+                <ul class="lab-tags" role="list" aria-label="${t({ fr: "Technologies", en: "Technologies" }, lang)}">
+                  ${l.tech.map((x) => html`<li>${x}</li>`)}
+                </ul>
+                ${l.link ? html`<a class="link-arrow" href="${href(l.link.route, lang)}">${t(l.link.label, lang)} ${icon("arrow")}</a>` : ""}
+              </div>
+            </li>`
+          )}
+        </ul>
       </div>
     </section>
     <section class="section section--band" aria-labelledby="status-title">
