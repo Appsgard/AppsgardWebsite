@@ -1,0 +1,14 @@
+{
+  "name": "appsgard-website-qa",
+  "private": true,
+  "description": "Outils de recette (non utilisés par le build Netlify).",
+  "scripts": {
+    "screenshots": "node screenshots.cjs",
+    "a11y": "node a11y.cjs",
+    "lighthouse": "node lighthouse.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "lighthouse": "^12.0.0"
+  }
+}

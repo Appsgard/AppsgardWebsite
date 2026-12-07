@@ -1,0 +1,5 @@
+node_modules/
+dist/
+qa/node_modules/
+qa/reports/
+.DS_Store

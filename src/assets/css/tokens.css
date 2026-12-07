@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Appsgard — design tokens
+   Les thèmes produits redéfinissent uniquement les variables --p-* :
+   un nouveau produit = un nouveau bloc [data-theme="…"] (voir bas de fichier).
+   ========================================================================== */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/assets/fonts/dm-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/assets/fonts/outfit-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/assets/fonts/outfit-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("/assets/fonts/cinzel-latin-600-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Palette Appsgard : noir profond & or */
+  --bg: #08090d;
+  --bg-2: #0d0f15;
+  --surface: #12141b;
+  --surface-2: #181b24;
+  --line: rgba(229, 184, 75, 0.14);
+  --line-strong: rgba(229, 184, 75, 0.32);
+  --gold-100: #f8e7b5;
+  --gold-300: #f0cd72;
+  --gold-400: #e5b84b;
+  --gold-500: #c9962e;
+  --gold-700: #7a5a17;
+  --ink: #efeae0;
+  --ink-2: #bdb6a8;
+  --ink-3: #8f897d;
+  --focus: #f0cd72;
+
+  --grad-gold: linear-gradient(135deg, #f6dc8c 0%, #e5b84b 45%, #b9861f 100%);
+
+  /* Typographie */
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", var(--font-sans);
+  --font-brand: "Cinzel", Georgia, serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: clamp(1.35rem, 1.1rem + 0.9vw, 1.65rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --fs-3xl: clamp(2.2rem, 1.4rem + 3.4vw, 3.85rem);
+
+  /* Espacements & formes */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-arch: 999px 999px var(--radius) var(--radius);
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 30px 60px rgba(0, 0, 0, 0.5);
+  --max: 1160px;
+  --max-prose: 70ch;
+  --header-h: 68px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Thème produit par défaut = Appsgard */
+  --p-bg: var(--surface);
+  --p-bg-2: var(--surface-2);
+  --p-ink: var(--ink);
+  --p-ink-2: var(--ink-2);
+  --p-accent: var(--gold-400);
+  --p-accent-ink: #1a1305;
+  --p-line: var(--line);
+  --p-glow: rgba(229, 184, 75, 0.18);
+  --p-on-dark: var(--gold-300); /* accent lisible sur fond sombre */
+}
+
+/* --------------------------------------------------------------------------
+   Thèmes produits
+   -------------------------------------------------------------------------- */
+
+/* LeBanc — vert profond & crème (charte lebanc.app) */
+[data-theme="lebanc"] {
+  --p-bg: #f6f3eb;
+  --p-bg-2: #ece6d6;
+  --p-ink: #173f30;
+  --p-ink-2: #3d5a4c;
+  --p-accent: #1b4d3a;
+  --p-accent-ink: #ffffff;
+  --p-soft: #6f9b75;
+  --p-line: rgba(27, 77, 58, 0.16);
+  --p-glow: rgba(111, 155, 117, 0.35);
+  --p-on-dark: #9cc9a2;
+}
+
+/* LeParvis — identité institutionnelle (provisoire, à aligner sur la charte définitive) */
+[data-theme="leparvis"] {
+  --p-bg: #f3f1ec;
+  --p-bg-2: #e7e3d9;
+  --p-ink: #1d2f4a;
+  --p-ink-2: #45536a;
+  --p-accent: #24406b;
+  --p-accent-ink: #ffffff;
+  --p-soft: #a98a52;
+  --p-line: rgba(36, 64, 107, 0.16);
+  --p-glow: rgba(169, 138, 82, 0.3);
+  --p-on-dark: #d2b47c;
+}
+
+/* Lorkan — nuit & signal */
+[data-theme="lorkan"] {
+  --p-bg: #0b1020;
+  --p-bg-2: #121a33;
+  --p-ink: #e7ecf8;
+  --p-ink-2: #a5b0c9;
+  --p-accent: #5eead4;
+  --p-accent-ink: #04201c;
+  --p-soft: #8b7cf6;
+  --p-line: rgba(94, 234, 212, 0.18);
+  --p-glow: rgba(94, 234, 212, 0.18);
+  --p-on-dark: #5eead4;
+}
+
+/* SquadMaster — anthracite, émeraude & or (charte de l'application) */
+[data-theme="squadmaster"] {
+  --p-bg: #171a21;
+  --p-bg-2: #1e232d;
+  --p-ink: #e8ecf1;
+  --p-ink-2: #aab3c2;
+  --p-accent: #10b981;
+  --p-accent-ink: #03241a;
+  --p-soft: #c8a247;
+  --p-line: rgba(16, 185, 129, 0.2);
+  --p-glow: rgba(16, 185, 129, 0.16);
+  --p-on-dark: #34d399;
+}
