@@ -4,13 +4,21 @@ export const DEFAULT_LANG = "fr";
 
 export const LOCALES = { fr: "fr_FR", en: "en_US" };
 
+/** Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets,
+ *  pour qu'aucune ponctuation ne se retrouve seule en début de ligne. */
+export function frTypo(str) {
+  return str
+    .replace(/ ([:;?!»])/g, "\u00a0$1")
+    .replace(/« /g, "«\u00a0");
+}
+
 /** Sélectionne la traduction : t({ fr: "…", en: "…" }, "en"). Une chaîne simple est renvoyée telle quelle. */
 export function t(value, lang) {
   if (value === null || value === undefined) return value;
   if (typeof value !== "object" || Array.isArray(value) || !("fr" in value)) return value;
   const v = value[lang];
   if (v === undefined) throw new Error(`Traduction manquante (${lang}) : ${JSON.stringify(value).slice(0, 120)}`);
-  return v;
+  return lang === "fr" && typeof v === "string" ? frTypo(v) : v;
 }
 
 /** Interface commune (navigation, pied de page, libellés). */

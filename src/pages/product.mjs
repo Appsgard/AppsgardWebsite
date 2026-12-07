@@ -102,7 +102,7 @@ export function page(p, lang) {
         ? html`<section class="section" aria-labelledby="audience-title">
             <div class="wrap">
               ${sectionHead({ eyebrow: t(L.audience, lang), title: t(p.audiencesTitle, lang), id: "audience-title" })}
-              ${featureGrid(p.audiences, lang, { columns: 4, variant: "quiet" })}
+              ${featureGrid(p.audiences, lang, { columns: p.audiences.length, variant: "quiet" })}
             </div>
           </section>`
         : ""}

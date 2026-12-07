@@ -47,8 +47,8 @@ export const products = [
       image: "/og/lebanc.png",
     },
     intro: {
-      fr: "LeBanc simplifie le quotidien des clubs et des associations sportives. Les dirigeants gèrent leurs équipes, les entraîneurs préparent matchs et entraînements, les joueurs et les parents savent où et quand être présents — sans jongler entre messageries, tableurs et appels.",
-      en: "LeBanc makes day-to-day life easier for sports clubs and associations. Officials manage their teams, coaches prepare matches and training sessions, and players and parents know where and when to show up — without juggling group chats, spreadsheets and phone calls.",
+      fr: "LeBanc simplifie le quotidien des clubs et des associations sportives. Les dirigeants gèrent leurs équipes, les entraîneurs préparent matchs et entraînements, les joueurs et les parents savent où et quand être présents — sans jongler entre messageries, tableurs et appels. Et parce que le public fait aussi la vie du club, il a lui aussi sa place sur LeBanc.",
+      en: "LeBanc makes day-to-day life easier for sports clubs and associations. Officials manage their teams, coaches prepare matches and training sessions, and players and parents know where and when to show up — without juggling group chats, spreadsheets and phone calls. And because the public is part of club life too, it has its place on LeBanc as well.",
     },
     audiencesTitle: { fr: "Une place pour chacun", en: "A place for everyone" },
     audiences: [
@@ -82,6 +82,14 @@ export const products = [
         text: {
           fr: "Les informations utiles pour accompagner les plus jeunes, covoiturage compris.",
           en: "The information needed to support younger players, carpooling included.",
+        },
+      },
+      {
+        icon: "flag",
+        title: { fr: "Supporters et public", en: "Supporters and the public" },
+        text: {
+          fr: "Proches, supporters, habitants : le public fait vivre le club, LeBanc lui fait aussi une place.",
+          en: "Family, friends, supporters, locals: the public brings a club to life, and LeBanc makes room for them too.",
         },
       },
     ],

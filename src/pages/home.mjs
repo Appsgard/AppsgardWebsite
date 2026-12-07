@@ -64,8 +64,8 @@ const c = {
   },
   featuredKicker: { fr: "Produit phare · Sport amateur", en: "Flagship · Grassroots sport" },
   featuredTitle: {
-    fr: "Le club entier sur un même banc : dirigeants, entraîneurs, joueurs et parents.",
-    en: "The whole club on one bench: officials, coaches, players and parents.",
+    fr: "Le club entier sur un même banc : dirigeants, entraîneurs, joueurs, parents… et le public.",
+    en: "The whole club on one bench: officials, coaches, players, parents… and the public.",
   },
   featuredPoints: [
     { fr: "Calendrier des matchs et entraînements, disponibilités", en: "Match and training schedule, availability" },
