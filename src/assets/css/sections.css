@@ -921,3 +921,7 @@
   font-size: var(--fs-xs);
   color: var(--ink-2);
 }
+
+.lab-card__cta {
+  justify-self: start;
+}

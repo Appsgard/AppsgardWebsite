@@ -1,5 +1,5 @@
 // Projets d'atelier : projets personnels, non commercialisés, présentés à titre de vitrine.
-// Sources : dépôts GitHub (README et code). Aucun lien vers un dépôt privé ni vers une démo non publique.
+// Sources : dépôts GitHub (README et code). Aucun lien vers un dépôt privé ; seules les démos publiques sont liées.
 // Exclus volontairement : FilmHub (test technique réalisé pour un tiers), FarmerPTCGP (automatisation
 // de jeu), lorkan-cursor-sandbox (Lorkan, interne) et les forks.
 export const labProjects = [
@@ -13,6 +13,8 @@ export const labProjects = [
       en: "Interactive 3D model of a 1980s moped: exploded views, animated engine (crank, drive train) and research files that separate established dimensions from estimates.",
     },
     tech: ["Three.js", "WebGL", "JavaScript"],
+    url: "https://atelier103.netlify.app/",
+    urlLabel: { fr: "Explorer la maquette", en: "Explore the model" },
     status: { kind: "neutral", label: { fr: "Projet personnel", en: "Personal project" } },
     note: {
       fr: "Reconstitution d'amateur, non affiliée à Peugeot.",

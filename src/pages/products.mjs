@@ -5,7 +5,7 @@ import { products } from "../data/products.mjs";
 import { href, routes } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumbLd } from "../components/layout.mjs";
-import { pageHero, cta, sectionHead, statusBadge, badge } from "../components/blocks.mjs";
+import { pageHero, cta, sectionHead, statusBadge, badge, extLink } from "../components/blocks.mjs";
 import { productMark } from "../components/marks.mjs";
 import { productMedia } from "../components/visuals.mjs";
 import { labProjects } from "../data/lab.mjs";
@@ -61,6 +61,7 @@ function labBody(l, lang) {
       <ul class="lab-tags" role="list" aria-label="${t({ fr: "Technologies", en: "Technologies" }, lang)}">
         ${l.tech.map((x) => html`<li>${x}</li>`)}
       </ul>
+      ${l.url ? extLink(l.url, html`${icon("external")} ${t(l.urlLabel, lang)}`, lang, { className: "btn btn--secondary lab-card__cta" }) : ""}
       ${l.link ? html`<a class="link-arrow" href="${href(l.link.route, lang)}">${t(l.link.label, lang)} ${icon("arrow")}</a>` : ""}
     </div>`;
 }
