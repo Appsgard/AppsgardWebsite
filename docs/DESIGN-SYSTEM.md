@@ -40,7 +40,7 @@ Chaque produit reste dans l'univers sombre Appsgard et n'apporte que son accent,
 |---|---|---|
 | Appsgard (défaut) | or | logo |
 | LeBanc | vert `#79d3a4` / `#1f5a43` | charte de lebanc.app |
-| LeParvis | or neutre | **provisoire**, en attente de la charte officielle (`docs/LEPARVIS-IDENTITE.md`) |
+| LeParvis | or `#E1B75F` / `#C7902C`, bleu marine `#072237`, crème `#F6F3EB` | charte officielle (`Appsgard/LeParvis`, `branding/`) |
 | Lorkan | or `#E6B345` sur bleu nuit `#031226` | logo officiel (`Leidvor/lorkan-core`, `app/web/brand/`) |
 | SquadMaster | vert `#4fd59a` | icône de l'application |
 
@@ -68,7 +68,7 @@ Chaque produit reste dans l'univers sombre Appsgard et n'apporte que son accent,
 
 - **LeBanc** : uniquement des **captures réelles** du site public lebanc.app (sources dans `tools/sources/`, conversion par `tools/images.py`). Les captures de l'application connectée restent à fournir.
 - **SquadMaster** : capture réelle de la fenêtre principale.
-- **LeParvis** : illustration d'ambiance Appsgard, signalée comme telle. Ce n'est **ni un logo ni une charte LeParvis**.
+- **LeParvis** : logo et icône officiels (PNG du dossier `branding/` du dépôt `Appsgard/LeParvis`), présentés sur une plaque crème (`.logo-plate`) conforme à la version claire validée. Les SVG du dépôt sont marqués « à valider » et ne sont pas utilisés. Mise à jour : `bash tools/sync-leparvis.sh && python3 tools/images.py leparvis`.
 - **Lorkan** : logo officiel (copie de référence `tools/sources/lorkan-logo.svg`). Aucun élément d'architecture n'est montré.
 - Toute maquette fictive est proscrite (l'ancien `device.mjs` a été supprimé).
 

@@ -4,12 +4,12 @@
 // Règles :
 // - Les décors sont purement décoratifs (aria-hidden) et sans style inline (CSP).
 // - LeBanc et SquadMaster : captures réelles de leurs interfaces publiques.
-// - LeParvis : illustration d'ambiance générique (PAS un logo ni une charte LeParvis).
+// - LeParvis : logo officiel (dépôt Appsgard/LeParvis), posé sur un plateau clair.
 // - Lorkan : logo officiel ; aucune information d'architecture.
 import { html, raw } from "../lib/html.mjs";
 import { asset } from "../lib/assets.mjs";
 import { t } from "../lib/i18n.mjs";
-import { lorkanSvg } from "./marks.mjs";
+import { lorkanSvg, leparvisLogo } from "./marks.mjs";
 
 /* ------------------------------------------------------------------------
    Décors
@@ -71,27 +71,6 @@ export function sanctum(lang) {
 /* ------------------------------------------------------------------------
    Illustrations produit (SVG au trait, couleur via currentColor / --p-accent)
    ------------------------------------------------------------------------ */
-
-/** LeParvis — place publique devant un édifice. Illustration d'ambiance, non officielle. */
-export function civicArt({ className = "" } = {}) {
-  return raw(`<svg class="art art--civic${className ? ` ${className}` : ""}" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
-  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-    <path class="art__soft" d="M40 250h320M70 274h260M100 296h200"/>
-    <path class="art__soft" d="M200 210 120 296M200 210l80 86M200 210v86"/>
-    <path d="M110 120h180L200 62z"/>
-    <path d="M118 120v90M146 120v90M174 120v90M226 120v90M254 120v90M282 120v90"/>
-    <path d="M104 210h192M96 222h208"/>
-    <path d="M188 210v-46a12 12 0 0 1 24 0v46"/>
-    <circle cx="200" cy="96" r="9"/>
-  </g>
-  <g class="art__accent" fill="currentColor">
-    <circle cx="150" cy="262" r="4"/><circle cx="238" cy="270" r="4"/><circle cx="270" cy="256" r="4"/><circle cx="118" cy="282" r="4"/>
-  </g>
-  <g class="art__accent" fill="none" stroke="currentColor" stroke-width="1.5">
-    <rect x="300" y="44" width="70" height="40" rx="10"/><path d="M314 84l-8 12 18-12M314 58h42M314 70h28"/>
-  </g>
-</svg>`);
-}
 
 /* ------------------------------------------------------------------------
    Captures réelles
@@ -168,7 +147,7 @@ export function productMedia(p, lang, { context = "card" } = {}) {
         ? html`<img src="${asset("img/squadmaster-window-640.webp")}" width="640" height="443" alt="${t({ fr: "Capture de la fenêtre principale de SquadMaster", en: "Screenshot of the SquadMaster main window" }, lang)}" loading="lazy" decoding="async" />`
         : squadmasterShot(lang, { sizes: "(min-width: 960px) 520px, 92vw" });
     case "leparvis":
-      return html`<div class="arch arch--art">${civicArt()}</div>`;
+      return html`<div class="logo-plate">${leparvisLogo({ width: 320, lang, sizes: "(min-width: 760px) 320px, 70vw" })}</div>`;
     case "lorkan":
       return html`<div class="arch arch--art arch--logo">${lorkanSvg(160, "art art--logo")}</div>`;
     default:

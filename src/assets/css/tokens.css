@@ -178,12 +178,15 @@
   --p-glow: rgba(121, 211, 164, 0.2);
 }
 
-/* LeParvis — accent Appsgard neutre, dans l'attente de sa charte officielle
-   (fichiers à récupérer : docs/LEPARVIS-IDENTITE.md). */
+/* LeParvis — charte officielle (dépôt Appsgard/LeParvis) : marine #072237, doré #C7902C,
+   doré lisible sur fond sombre #E1B75F, pierre #F6F3EB */
 [data-theme="leparvis"] {
-  --p-accent: var(--gold-300);
-  --p-fill: var(--gold-400);
-  --p-on-fill: #1a1304;
+  --p-accent: #e1b75f;
+  --p-fill: #c7902c;
+  --p-on-fill: #072237;
+  --p-tint: rgba(36, 102, 163, 0.1);
+  --p-line: rgba(225, 183, 95, 0.32);
+  --p-glow: rgba(36, 102, 163, 0.24);
 }
 
 /* Lorkan — couleurs du logo officiel : bleu nuit #031226 et or #E6B345 (dépôt lorkan-core) */

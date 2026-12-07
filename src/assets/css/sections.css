@@ -779,3 +779,47 @@
 .product-row__media .duo .frame--phone {
   right: 0;
 }
+
+/* --------------------------------------------------------------------------
+   Plateau clair pour les logos conçus pour fond clair (LeParvis)
+   -------------------------------------------------------------------------- */
+
+.logo-plate {
+  display: grid;
+  place-items: center;
+  padding: 12% 10%;
+  border-radius: var(--r-lg);
+  background: #f6f3eb;
+  box-shadow: var(--shadow-2), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.logo-plate img {
+  width: 100%;
+  height: auto;
+}
+
+.logo-plate--hero {
+  padding: 14% 9%;
+  border-radius: var(--r-xl);
+}
+
+.card--product .card__media--plate {
+  display: grid;
+  place-items: center;
+  padding: 8%;
+}
+
+.card--product .card__media--plate .logo-plate {
+  width: 100%;
+  padding: 9% 8%;
+  box-shadow: none;
+}
+
+.card--product .card__media--plate img {
+  height: auto;
+  object-fit: contain;
+}
+
+.product-row__media .logo-plate {
+  width: min(100%, 420px);
+}

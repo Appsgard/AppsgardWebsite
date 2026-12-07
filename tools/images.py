@@ -112,19 +112,6 @@ def lebanc_icon():
     o.save(IMG / "lebanc-icon-128.png", optimize=True)
 
 
-if __name__ == "__main__":
-    (PUB / "og").mkdir(exist_ok=True)
-    sq = emblem()
-    favicons(sq)
-    banner()
-    lebanc()
-    lebanc_captures()
-    lebanc_icon()
-    squadmaster()
-    for p in sorted(list(IMG.iterdir()) + list(PUB.glob("*.png")) + list(PUB.glob("*.ico"))):
-        print(f"{p.relative_to(ROOT)}  {p.stat().st_size // 1024} KB")
-
-
 def lebanc_captures():
     """Captures réelles du site public lebanc.app (thème clair, FR), réalisées le 7/12/2026."""
     specs = {
@@ -137,3 +124,36 @@ def lebanc_captures():
         for w in widths:
             h = round(im.height * w / im.width)
             save_webp(im.resize((w, h), Image.LANCZOS), IMG / f"{name}-{w}.webp", 84)
+
+
+def leparvis():
+    """Charte officielle LeParvis (dépôt Appsgard/LeParvis, branding/) : voir tools/sync-leparvis.sh."""
+    icon = Image.open(SRC / "leparvis-icon-512.png").convert("RGB")
+    for size in (128, 256):
+        o = icon.resize((size, size), Image.LANCZOS)
+        save_webp(o, IMG / f"leparvis-icon-{size}.webp", 90)
+        if size == 128:
+            o.save(IMG / "leparvis-icon-128.png", optimize=True)
+    logo = Image.open(SRC / "leparvis-full-light.png").convert("RGBA")
+    for w in (480, 960):
+        h = round(logo.height * w / logo.width)
+        im = logo.resize((w, h), Image.LANCZOS)
+        save_webp(im, IMG / f"leparvis-logo-{w}.webp", 90)
+        if w == 480:
+            im.save(IMG / "leparvis-logo-480.png", optimize=True)
+    Image.open(SRC / "leparvis-og-image.png").convert("RGB").save(PUB / "og" / "leparvis.png", optimize=True)
+
+
+if __name__ == "__main__":
+    import sys
+    (PUB / "og").mkdir(exist_ok=True)
+    only = sys.argv[1:]
+    steps = {"emblem": None, "banner": banner, "lebanc": lebanc, "lebanc_captures": lebanc_captures,
+             "lebanc_icon": lebanc_icon, "squadmaster": squadmaster, "leparvis": leparvis}
+    if not only or "emblem" in only:
+        favicons(emblem())
+    for name, fn in steps.items():
+        if fn and (not only or name in only):
+            fn()
+    for p in sorted(list(IMG.iterdir()) + list(PUB.glob("*.png")) + list(PUB.glob("*.ico"))):
+        print(f"{p.relative_to(ROOT)}  {p.stat().st_size // 1024} KB")

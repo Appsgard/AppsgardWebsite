@@ -1,20 +1,10 @@
 import { html, raw } from "../lib/html.mjs";
 import { asset } from "../lib/assets.mjs";
 
-// Marques produits. LeBanc et SquadMaster utilisent leurs logos officiels ;
-// Lorkan utilise son logo officiel (dépôt lorkan-core) ; LeParvis
-// d'un pictogramme générique en attendant l'intégration de sa charte officielle.
-
-// LeParvis : son identité visuelle officielle existe déjà mais ses fichiers
-// n'ont pas encore été fournis. En attendant, on affiche un pictogramme
-// générique aux couleurs d'Appsgard : ce n'est pas un logo LeParvis.
-const leparvisSvg = (size) =>
-  raw(`<svg class="mark mark--placeholder" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#13161c" stroke="#e3b54b" stroke-opacity=".32" stroke-width="2"/>
-  <g transform="translate(14 14) scale(1.5)" fill="none" stroke="#f0cd72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 21h18M5 21V9.5L12 4l7 5.5V21"/><path d="M9.5 21v-5h5v5"/>
-  </g>
-</svg>`);
+// Marques produits : chaque produit utilise son logo officiel.
+// - LeBanc : charte lebanc.app ; SquadMaster : icône de l'application ;
+// - LeParvis : charte du dépôt Appsgard/LeParvis (branding/, voir tools/sync-leparvis.sh) ;
+// - Lorkan : logo du dépôt Leidvor/lorkan-core.
 
 // Lorkan : logo officiel, repris tel quel de Leidvor/lorkan-core (app/web/brand/favicon.svg).
 // Copie de référence : tools/sources/lorkan-logo.svg
@@ -28,7 +18,7 @@ export function productMark(product, size = 56) {
     case "lebanc":
       return html`<img class="mark mark--lebanc" src="${asset("img/lebanc-icon-128.webp")}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async" />`;
     case "leparvis":
-      return leparvisSvg(size);
+      return html`<img class="mark" src="${asset("img/leparvis-icon-128.webp")}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async" />`;
     case "lorkan":
       return lorkanSvg(size);
     case "squadmaster":
@@ -43,5 +33,15 @@ export function lebancLogo({ width = 360, eager = false, className = "", lang = 
   return html`<picture>
     <source type="image/webp" srcset="${asset("img/lebanc-logo-360.webp")} 360w, ${asset("img/lebanc-logo-720.webp")} 720w" sizes="${width}px" />
     <img class="${className}" src="${asset("img/lebanc-logo-360.png")}" width="${width}" height="${h}" alt="${lang === "fr" ? "Logo LeBanc — Tout le monde a sa place sur LeBanc" : "LeBanc logo — “Tout le monde a sa place sur LeBanc” (Everyone has their place on the bench)"}" ${raw(eager ? "" : 'loading="lazy"')} decoding="async" />
+  </picture>`;
+}
+
+/** Logo complet LeParvis (charte officielle, version pour fond clair : à poser sur .logo-plate). */
+export function leparvisLogo({ width = 480, eager = false, lang = "fr", sizes = null } = {}) {
+  const h = Math.round((width * 586) / 2000);
+  const alt = lang === "fr" ? "Logo LeParvis — Tout le monde se retrouve sur LeParvis." : "LeParvis logo — “Tout le monde se retrouve sur LeParvis.” (Everyone comes together on LeParvis.)";
+  return html`<picture>
+    <source type="image/webp" srcset="${asset("img/leparvis-logo-480.webp")} 480w, ${asset("img/leparvis-logo-960.webp")} 960w" sizes="${sizes ?? `${width}px`}" />
+    <img src="${asset("img/leparvis-logo-480.png")}" width="${width}" height="${h}" alt="${alt}" ${raw(eager ? "" : 'loading="lazy"')} decoding="async" />
   </picture>`;
 }

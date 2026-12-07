@@ -6,8 +6,8 @@ import { products } from "../data/products.mjs";
 import { href } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumb, breadcrumbLd } from "../components/layout.mjs";
-import { productMark, lorkanSvg } from "../components/marks.mjs";
-import { decor, lebancDuo, lebancFeaturesShot, civicArt } from "../components/visuals.mjs";
+import { productMark, lorkanSvg, leparvisLogo } from "../components/marks.mjs";
+import { decor, lebancDuo, lebancFeaturesShot } from "../components/visuals.mjs";
 import { sectionHead, statusBadge, badge, featureGrid, callout, productCard, extLink, mailto, cta } from "../components/blocks.mjs";
 
 const L = {
@@ -24,10 +24,7 @@ const L = {
   beta: { fr: "Bêta", en: "Beta" },
   preparing: { fr: "En préparation", en: "In preparation" },
   realShots: { fr: "Captures réelles du site public lebanc.app.", en: "Real screenshots of the public lebanc.app website." },
-  leparvisArt: {
-    fr: "Illustration d'ambiance Appsgard. L'identité visuelle officielle de LeParvis sera intégrée dès réception de ses fichiers.",
-    en: "Appsgard mood illustration. LeParvis's official visual identity will be added once its files are received.",
-  },
+
 };
 
 function visual(p, lang) {
@@ -38,10 +35,7 @@ function visual(p, lang) {
         <figcaption class="figure-caption figure-caption--bare">${t(L.realShots, lang)}</figcaption>
       </figure>`;
     case "leparvis":
-      return html`<figure class="stack">
-        <div class="arch arch--art arch--hero">${civicArt()}</div>
-        <figcaption class="figure-caption figure-caption--bare figure-caption--center">${t(L.leparvisArt, lang)}</figcaption>
-      </figure>`;
+      return html`<div class="logo-plate logo-plate--hero">${leparvisLogo({ width: 480, eager: true, lang, sizes: "(min-width: 1000px) 480px, 80vw" })}</div>`;
     case "lorkan":
       return html`<div class="arch arch--art arch--logo arch--hero">${lorkanSvg(240, "art art--logo")}</div>`;
     default:

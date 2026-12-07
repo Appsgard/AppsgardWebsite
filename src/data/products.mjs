@@ -182,10 +182,10 @@ export const products = [
     updated: "2026-12-07",
     status: { kind: "development", label: STATUS.development },
     category: { fr: "Collectivités", en: "Local government" },
-    tagline: { fr: "Rapprocher les institutions et les citoyens", en: "Bringing institutions and citizens closer" },
+    tagline: { fr: "Tout le monde se retrouve sur LeParvis.", en: "Everyone comes together on LeParvis." },
     summary: {
-      fr: "Une solution numérique pensée pour les mairies et les collectivités, afin de rendre l'information locale plus claire et le dialogue avec les habitants plus simple.",
-      en: "A digital solution designed for town halls and local authorities, to make local information clearer and dialogue with residents simpler.",
+      fr: "Une plateforme de vie locale pour les communes : informations pratiques, événements et actualités publiés par la mairie et les associations, accessibles à tous les habitants.",
+      en: "A local-life platform for towns: practical information, events and news published by the town hall and local associations, open to every resident.",
     },
     seo: {
       title: {
@@ -196,6 +196,7 @@ export const products = [
         fr: "LeParvis, en développement chez Appsgard, vise à rapprocher mairies, collectivités et citoyens grâce à une solution numérique claire et accessible.",
         en: "LeParvis, in development at Appsgard, aims to bring town halls, local authorities and citizens closer through a clear, accessible digital solution.",
       },
+      image: "/og/leparvis.png",
     },
     intro: {
       fr: "Le parvis est l'espace ouvert devant l'hôtel de ville : un lieu de passage, de rencontre et d'information. LeParvis transpose cette idée au numérique, pour que chaque habitant accède simplement à la vie de sa commune et que les services municipaux gagnent du temps.",
@@ -208,35 +209,35 @@ export const products = [
     featuresTitle: { fr: "Nos objectifs", en: "Our goals" },
     features: [
       {
-        icon: "megaphone",
-        title: { fr: "Informer clairement", en: "Inform clearly" },
-        text: {
-          fr: "Rendre l'information municipale lisible et accessible au plus grand nombre.",
-          en: "Make municipal information readable and accessible to as many people as possible.",
-        },
-      },
-      {
-        icon: "message",
-        title: { fr: "Faciliter le dialogue", en: "Make dialogue easier" },
-        text: {
-          fr: "Offrir un lien simple et structuré entre les habitants et leurs élus et services.",
-          en: "Offer a simple, structured link between residents and their elected officials and services.",
-        },
-      },
-      {
         icon: "map",
-        title: { fr: "Valoriser la vie locale", en: "Showcase local life" },
+        title: { fr: "Pour les habitants", en: "For residents" },
         text: {
-          fr: "Donner de la visibilité aux événements, aux associations et aux initiatives du territoire.",
-          en: "Give visibility to local events, associations and initiatives.",
+          fr: "Trouver horaires, informations pratiques, événements et actualités, et choisir ses notifications, sans obligation de compte ni d'application.",
+          en: "Find opening hours, practical information, events and news, and choose notifications, with no account or app required.",
         },
       },
       {
-        icon: "shield",
-        title: { fr: "Respecter le cadre public", en: "Respect public-sector standards" },
+        icon: "megaphone",
+        title: { fr: "Pour la mairie", en: "For the town hall" },
         text: {
-          fr: "Une conception guidée par l'accessibilité, la protection des données et la sobriété.",
-          en: "A design guided by accessibility, data protection and digital sobriety.",
+          fr: "Permettre aux agents et aux élus habilités de publier et de tenir à jour une information vérifiée.",
+          en: "Let authorised staff and elected officials publish and keep verified information up to date.",
+        },
+      },
+      {
+        icon: "users",
+        title: { fr: "Pour les associations", en: "For local associations" },
+        text: {
+          fr: "Donner de la visibilité aux associations et à leurs événements, sous le contrôle de la commune.",
+          en: "Give associations and their events visibility, under the town's control.",
+        },
+      },
+      {
+        icon: "accessibility",
+        title: { fr: "Accessible et sobre", en: "Accessible and restrained" },
+        text: {
+          fr: "Langage clair, navigation au clavier, contrastes suffisants ; ni publicité ni revente de données.",
+          en: "Plain language, keyboard navigation, sufficient contrast; no advertising and no data resale.",
         },
       },
     ],
