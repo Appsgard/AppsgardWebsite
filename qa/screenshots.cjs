@@ -21,7 +21,7 @@ const viewports = { mobile: { width: 390, height: 844 }, tablet: { width: 820, h
     for (const p of pages) {
       const page = await ctx.newPage();
       const errors = [];
-      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("console", (m) => m.type() === "error" && !(p === "/nope" && m.text().includes("404")) && errors.push(m.text())); // /nope : 404 attendue
       page.on("pageerror", (e) => errors.push(e.message));
       await page.route("https://api.github.com/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ tag_name: "v2.0.0", assets: [{ name: "SquadMaster-v2.0.0-win-x64.zip", browser_download_url: "https://github.com/Leidvor/SquadMaster/releases/download/v2.0.0/SquadMaster-v2.0.0-win-x64.zip" }] }) }));
       await page.goto(base + p, { waitUntil: "networkidle" });

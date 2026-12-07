@@ -134,18 +134,19 @@
   --p-on-dark: #9cc9a2;
 }
 
-/* LeParvis — identité institutionnelle (provisoire, à aligner sur la charte définitive) */
+/* LeParvis — thème neutre aux couleurs d'Appsgard, dans l'attente de sa charte
+   officielle (fichiers à récupérer, voir docs/LEPARVIS-IDENTITE.md). */
 [data-theme="leparvis"] {
-  --p-bg: #f3f1ec;
-  --p-bg-2: #e7e3d9;
-  --p-ink: #1d2f4a;
-  --p-ink-2: #45536a;
-  --p-accent: #24406b;
-  --p-accent-ink: #ffffff;
-  --p-soft: #a98a52;
-  --p-line: rgba(36, 64, 107, 0.16);
-  --p-glow: rgba(169, 138, 82, 0.3);
-  --p-on-dark: #d2b47c;
+  --p-bg: #0d0f15;
+  --p-bg-2: #12141b;
+  --p-ink: #efeae0;
+  --p-ink-2: #bdb6a8;
+  --p-accent: #e5b84b;
+  --p-accent-ink: #08090d;
+  --p-soft: #c9962e;
+  --p-line: rgba(229, 184, 75, 0.16);
+  --p-glow: rgba(229, 184, 75, 0.18);
+  --p-on-dark: #f0cd72;
 }
 
 /* Lorkan — nuit & signal */

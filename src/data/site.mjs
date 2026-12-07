@@ -33,7 +33,11 @@ export const site = {
     vat: null, // ex. "FR00 123456789"
     duns: null, // non publié sur le site (inutile au public), conservé pour mémoire
     address: null, // adresse du siège : NE PAS renseigner sans validation explicite
-    publicationDirector: null, // nom du directeur de la publication (représentant légal)
+    // Avant immatriculation, la SASU n'existe pas juridiquement : l'éditeur du site est
+    // la personne physique qui porte le projet. Nom validé par le fondateur le 7/12/2026.
+    // Son adresse et son téléphone ne sont PAS publiés (voir docs/JURIDIQUE-A-COMPLETER.md).
+    currentPublisher: "Lucas Gourmelon",
+    publicationDirector: "Lucas Gourmelon", // directeur de la publication (puis représentant légal de la SASU)
     registeredOn: null, // date d'immatriculation, ex. "2027-01-05"
   },
 

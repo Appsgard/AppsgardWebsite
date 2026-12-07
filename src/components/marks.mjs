@@ -2,15 +2,18 @@ import { html, raw } from "../lib/html.mjs";
 import { asset } from "../lib/assets.mjs";
 
 // Marques produits. LeBanc et SquadMaster utilisent leurs logos officiels ;
-// LeParvis et Lorkan disposent de marques provisoires en SVG (à remplacer par
-// les fichiers officiels lorsque leur charte sera finalisée).
+// Lorkan (projet interne) dispose d'une marque provisoire en SVG ; LeParvis
+// d'un pictogramme générique en attendant l'intégration de sa charte officielle.
 
+// LeParvis : son identité visuelle officielle existe déjà mais ses fichiers
+// n'ont pas encore été fournis. En attendant, on affiche un pictogramme
+// générique aux couleurs d'Appsgard : ce n'est pas un logo LeParvis.
 const leparvisSvg = (size) =>
-  raw(`<svg class="mark mark--leparvis" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect width="64" height="64" rx="16" fill="#24406b"/>
-  <path d="M14 27 32 15l18 12" fill="none" stroke="#f3f1ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M19 30v13M27 30v13M37 30v13M45 30v13" stroke="#f3f1ec" stroke-width="3" stroke-linecap="round"/>
-  <path d="M14 47h36M10 52h44" stroke="#a98a52" stroke-width="3" stroke-linecap="round"/>
+  raw(`<svg class="mark mark--placeholder" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#12141b" stroke="#e5b84b" stroke-opacity=".32" stroke-width="2"/>
+  <g transform="translate(14 14) scale(1.5)" fill="none" stroke="#f0cd72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 21h18M5 21V9.5L12 4l7 5.5V21"/><path d="M9.5 21v-5h5v5"/>
+  </g>
 </svg>`);
 
 const lorkanSvg = (size) =>

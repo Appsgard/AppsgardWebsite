@@ -12,7 +12,7 @@ export const STATUS = {
   available: { fr: "Disponible", en: "Available" },
   beta: { fr: "Bêta", en: "Beta" },
   development: { fr: "En développement", en: "In development" },
-  research: { fr: "Recherche & développement", en: "Research & development" },
+  research: { fr: "R&D interne · Non commercialisé", en: "Internal R&D · Not commercialised" },
 };
 
 export const products = [
@@ -170,7 +170,6 @@ export const products = [
     id: "leparvis",
     name: "LeParvis",
     theme: "leparvis",
-    light: true,
     routes: { fr: "/leparvis", en: "/en/leparvis" },
     updated: "2026-12-07",
     status: { kind: "development", label: STATUS.development },
@@ -189,7 +188,6 @@ export const products = [
         fr: "LeParvis, en développement chez Appsgard, vise à rapprocher mairies, collectivités et citoyens grâce à une solution numérique claire et accessible.",
         en: "LeParvis, in development at Appsgard, aims to bring town halls, local authorities and citizens closer through a clear, accessible digital solution.",
       },
-      image: "/og/leparvis.png",
     },
     intro: {
       fr: "Le parvis est l'espace ouvert devant l'hôtel de ville : un lieu de passage, de rencontre et d'information. LeParvis transpose cette idée au numérique, pour que chaque habitant accède simplement à la vie de sa commune et que les services municipaux gagnent du temps.",
@@ -254,8 +252,8 @@ export const products = [
     category: { fr: "Intelligence artificielle", en: "Artificial intelligence" },
     tagline: { fr: "L'orchestration intelligente, du local au cloud", en: "Intelligent orchestration, from local to cloud" },
     summary: {
-      fr: "Un projet d'orchestration intelligente et autonome, capable de coordonner des capacités locales et cloud pour mener à bien des tâches complexes.",
-      en: "An intelligent, autonomous orchestration project that coordinates local and cloud capabilities to carry out complex tasks.",
+      fr: "Projet interne de R&D, non commercialisé : une orchestration intelligente et autonome, capable de coordonner des capacités locales et cloud pour mener à bien des tâches complexes.",
+      en: "Internal R&D project, not commercialised: intelligent, autonomous orchestration that coordinates local and cloud capabilities to carry out complex tasks.",
     },
     seo: {
       title: {
@@ -263,8 +261,8 @@ export const products = [
         en: "Lorkan — intelligent local and cloud orchestration | Appsgard",
       },
       description: {
-        fr: "Lorkan est un projet de recherche et développement d'Appsgard : une orchestration intelligente et autonome qui combine capacités locales et cloud.",
-        en: "Lorkan is an Appsgard research and development project: intelligent, autonomous orchestration combining local and cloud capabilities.",
+        fr: "Lorkan est un projet interne de recherche et développement d'Appsgard, non commercialisé : une orchestration intelligente combinant local et cloud.",
+        en: "Lorkan is an internal Appsgard research and development project, not commercialised: intelligent orchestration combining local and cloud.",
       },
       image: "/og/lorkan.png",
     },
@@ -273,8 +271,8 @@ export const products = [
       en: "Lorkan explores a simple question: how can complex tasks be handed to an autonomous system while keeping control of one's data and decisions? The project coordinates artificial intelligence capabilities running locally or in the cloud, choosing the most suitable one for each step.",
     },
     notice: {
-      fr: "Lorkan est un projet interne de recherche et développement. Il n'est pas disponible publiquement et aucune information technique détaillée n'est communiquée à ce stade.",
-      en: "Lorkan is an internal research and development project. It is not publicly available and no detailed technical information is shared at this stage.",
+      fr: "Lorkan est un projet interne de recherche et développement, non commercialisé actuellement. Il n'est ni vendu ni accessible au public, et aucune information technique détaillée n'est communiquée à ce stade.",
+      en: "Lorkan is an internal research and development project and is not currently commercialised. It is neither sold nor publicly accessible, and no detailed technical information is shared at this stage.",
     },
     featuresTitle: { fr: "Les principes du projet", en: "Project principles" },
     features: [

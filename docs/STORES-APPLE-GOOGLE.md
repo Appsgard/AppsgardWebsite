@@ -22,7 +22,7 @@
 | URL de politique de confidentialité | Fiche App Store / Play | ✅ `https://lebanc.app/privacy` (à relire au regard des applications mobiles : SDK, notifications push, PostHog…) |
 | URL d'assistance | App Store (Support URL) | ✅ `https://lebanc.app/help` ou `https://appsgard.com/support` |
 | URL marketing | App Store (facultatif) | ✅ `https://lebanc.app` ou `https://appsgard.com/lebanc` |
-| Suppression de compte depuis l'app + lien web | Apple (5.1.1(v)) et Google (Data safety) | ⚠️ À vérifier côté LeBanc ; à défaut `https://appsgard.com/support#suppression-compte` |
+| Suppression de compte **dans l'app** + **page web dédiée** | Apple (5.1.1(v)) et Google (Data safety) | ❌ Absent de lebanc.app au 7/12/2026 — **bloquant pour la soumission**. Spécification : [`SUPPRESSION-COMPTE-LEBANC.md`](SUPPRESSION-COMPTE-LEBANC.md). La FAQ appsgard.com et l'adresse `privacy@` **ne suffisent pas** et ne doivent pas être déclarées comme URL de suppression. |
 | E-mail de contact public | Google Play | ✅ `support@appsgard.com` |
 | Adresse physique publique | Google Play (comptes qui monétisent / organisations) | ⏳ Adresse du siège après immatriculation (domiciliation recommandée) |
 | Formulaire « Sécurité des données » / « App Privacy » | Consoles | ⏳ À remplir à partir de l'inventaire des données de LeBanc |

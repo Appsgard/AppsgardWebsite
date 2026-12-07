@@ -36,10 +36,27 @@ Ajouts : version anglaise `/en/squadmaster` (hreflang), fil d'Ariane (+ Breadcru
 
 Captures pleine page de 22 pages en 390 px (mobile), 820 px (tablette) et 1440 px (bureau) : **aucune erreur console, aucun débordement horizontal**. Menu mobile : ouverture/fermeture, `aria-expanded`, libellé dynamique, touche Échap. Site utilisable sans JavaScript (navigation visible, contenus non masqués).
 
-## Accessibilité
+## Accessibilité — WCAG 2.2 niveau AA
 
-axe-core 4.10, règles WCAG 2.0/2.1 A et AA + bonnes pratiques, 17 pages × 2 formats : **0 violation**.
-Également : lien d'évitement, focus visible, contrastes vérifiés (y compris thèmes clairs LeBanc/LeParvis), `prefers-reduced-motion` respecté, liens externes annoncés « nouvel onglet », langue des passages anglais balisée.
+**axe-core 4.10** : règles WCAG 2.0, 2.1 et **2.2** A/AA (`wcag22aa`) et bonnes pratiques, sur 17 pages en 2 formats. Résultat : **0 violation** (`node qa/a11y.cjs`).
+
+**Critères 2.2 non couverts (ou mal couverts) par axe**, vérifiés par `node qa/wcag22.cjs` sur 14 pages en 3 formats (320, 390 et 1440 px) :
+
+| Critère | Méthode | Résultat |
+|---|---|---|
+| 2.4.11 Focus non masqué (AA) | Parcours au clavier (Tab) de tous les éléments focalisables ; on vérifie que chacun reste au premier plan, sans être recouvert par l'en-tête collant (`elementFromPoint` sur chaque fragment) | ✅ Grâce à `scroll-padding-top` calé sur la hauteur de l'en-tête |
+| 2.5.8 Taille des cibles (AA) | Toute cible hors texte courant mesure au moins 24 × 24 px | ✅ Corrigé : liens « Toutes les releases / Code source / Discord » de SquadMaster portés à 44 px de haut |
+| 3.2.6 Aide cohérente (A) | Liens Contact et Support présents dans le pied de page de chaque page, dans le même ordre | ✅ |
+| 1.4.10 Redistribution | Aucun défilement horizontal à 320 px | ✅ |
+| 3.3.7 Saisie redondante, 3.3.8 Authentification accessible | Le site n'a ni formulaire ni authentification | Sans objet |
+| 2.4.12 et 2.4.13 | Niveau AAA | Hors périmètre |
+
+Également vérifiés :
+- lien d'évitement et focus visible (contour or de 3 px) ;
+- contrastes, y compris le thème clair de LeBanc ;
+- `prefers-reduced-motion` respecté ;
+- liens externes annoncés « nouvel onglet » ;
+- langue des passages anglais balisée.
 
 ## Performance (Lighthouse 12, mobile simulé, serveur local sans compression)
 
@@ -57,9 +74,21 @@ En production, la compression Brotli de Netlify réduira encore le poids du HTML
 
 CSP stricte (`default-src 'self'`, script inline unique autorisé par empreinte SHA-256), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, HSTS (déjà fourni par Netlify), `/.well-known/security.txt`. Aucun formulaire, cookie ni backend.
 
-## Liens externes
+## Liens externes (revérifiés le 7/12/2026)
 
-Tous testés le 7/12/2026 : lebanc.app (+ /help, /privacy, /terms, /legal), Discord, dotnet.microsoft.com, cnil.fr, netlify.com, docs.github.com → 200. Les URL github.com/Leidvor/SquadMaster n'étaient pas joignables depuis l'environnement de recette (filtrage réseau), mais le dépôt public a été vérifié par clone (release `v2.0.0`). À confirmer : l'onglet *Issues* du dépôt est bien activé (lien « GitHub Issues » de la page Assistance).
+Les 14 liens externes uniques du site répondent **200** :
+- lebanc.app, avec /help, /privacy, /terms et /legal ;
+- Discord ;
+- dotnet.microsoft.com ;
+- cnil.fr ;
+- netlify.com ;
+- docs.github.com.
+
+Les 4 URL `github.com/Leidvor/SquadMaster` (dépôt, /issues, /releases, /releases/latest) renvoient 403 **depuis l'environnement de recette uniquement**, à cause du filtrage réseau. Le dépôt public a été vérifié par clone : commit `93a78e1`, release `v2.0.0`. À contrôler une fois depuis votre navigateur : l'onglet *Issues* doit être activé.
+
+## Adresses de contact
+
+DNS vérifié : MX OVH, SPF présent, pas de DMARC. Les tests d'envoi et de réponse sont à faire par vous ; voir `JURIDIQUE-A-COMPLETER.md`, section « Adresses de contact publiées ».
 
 ## Relancer la recette
 
@@ -69,5 +98,6 @@ npm run serve &
 cd qa && npm install && cd ..
 node qa/screenshots.cjs      # captures dans qa/reports/screens
 node qa/a11y.cjs
+node qa/wcag22.cjs
 node qa/lighthouse.mjs
 ```

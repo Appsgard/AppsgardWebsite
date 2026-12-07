@@ -10,8 +10,8 @@ import { pageHero, productCard, cta, sectionHead, notice } from "../components/b
 const c = {
   title: { fr: "Produits — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard", en: "Products — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard" },
   description: {
-    fr: "Les produits édités par Appsgard : LeBanc pour les clubs sportifs, LeParvis pour les collectivités, Lorkan pour l'orchestration intelligente et SquadMaster.",
-    en: "Products published by Appsgard: LeBanc for sports clubs, LeParvis for local authorities, Lorkan for intelligent orchestration and SquadMaster.",
+    fr: "Les produits édités par Appsgard : LeBanc pour les clubs sportifs, LeParvis pour les collectivités, Lorkan (R&D interne) et SquadMaster.",
+    en: "Products published by Appsgard: LeBanc for sports clubs, LeParvis for local authorities, Lorkan (internal R&D) and SquadMaster.",
   },
   eyebrow: { fr: "Catalogue", en: "Portfolio" },
   h1: { fr: "Nos produits", en: "Our products" },

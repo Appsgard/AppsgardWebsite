@@ -76,6 +76,8 @@ const FORBIDDEN = [
   [/lorem ipsum|TODO|FIXME|\[À COMPLÉTER\]/i, "texte provisoire"],
   [/fonts\.googleapis|fonts\.gstatic|google-analytics|googletagmanager/i, "dépendance ou traceur tiers"],
   [/leparvis\.app/i, "lien vers un site tiers homonyme (LeParvis)"],
+  [/(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b|tel:/i, "numéro de téléphone publié (validation explicite requise)"],
+  [/\b\d{5}\s+(?!San Francisco|Paris Cedex)[A-Z][a-zé-]+|\b(?!3 place de Fontenoy)\d{1,4}(?:\s?(?:bis|ter))?,?\s+(?:rue|avenue|boulevard|allée|chemin|impasse|place)\b/i, "adresse postale publiée (validation explicite requise)"],
 ];
 
 async function main() {

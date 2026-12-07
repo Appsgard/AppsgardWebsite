@@ -156,7 +156,7 @@ export function page(p, lang) {
     title: t(p.seo.title, lang),
     description: t(p.seo.description, lang),
     image: p.seo.image,
-    imageAlt: `${p.name} — ${t(p.tagline, lang)}`,
+    imageAlt: p.seo.image ? `${p.name} — ${t(p.tagline, lang)}` : undefined,
     jsonld,
     content,
   };

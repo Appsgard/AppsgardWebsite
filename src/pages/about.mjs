@@ -26,8 +26,8 @@ const c = {
       en: "Appsgard was born from a conviction: good software is recognised by the trust it earns, day after day. The project started with practical tools such as SquadMaster, an open-source Windows app used by a community of players.",
     },
     {
-      fr: "Aujourd'hui, Appsgard se consacre à des produits plus ambitieux : LeBanc pour le sport amateur, LeParvis pour les collectivités et Lorkan, un projet de recherche sur l'orchestration intelligente.",
-      en: "Today, Appsgard focuses on more ambitious products: LeBanc for grassroots sport, LeParvis for local authorities and Lorkan, a research project on intelligent orchestration.",
+      fr: "Aujourd'hui, Appsgard se consacre à des produits plus ambitieux : LeBanc pour le sport amateur, LeParvis pour les collectivités et Lorkan, un projet interne de recherche et développement sur l'orchestration intelligente, non commercialisé à ce jour.",
+      en: "Today, Appsgard focuses on more ambitious products: LeBanc for grassroots sport, LeParvis for local authorities and Lorkan, an internal research and development project on intelligent orchestration, not commercialised at this stage.",
     },
     {
       fr: "Notre nom fait écho à Asgard, la cité des dieux de la mythologie nordique. Notre devise, « Tech from the realm of the gods », exprime une ambition : forger des outils solides et soignés, dignes de confiance.",
@@ -69,8 +69,8 @@ const c = {
   ],
   statusTitle: { fr: "Situation administrative", en: "Legal status" },
   statusPending: {
-    fr: "Appsgard est en cours de constitution sous la forme d'une société par actions simplifiée unipersonnelle (SASU) de droit français. Les informations d'immatriculation seront publiées dans les mentions légales dès leur obtention.",
-    en: "Appsgard is currently being incorporated as a French simplified joint-stock company with a single shareholder (SASU). Registration details will be published in the legal notice as soon as they are available.",
+    fr: "Appsgard est aujourd'hui un projet d'entreprise porté par son fondateur. La société par actions simplifiée unipersonnelle (SASU) Appsgard est en cours de constitution et n'est pas encore immatriculée. Les informations d'immatriculation seront publiées dans les mentions légales dès leur obtention.",
+    en: "Appsgard is currently a business project led by its founder. The French simplified joint-stock company with a single shareholder (SASU) Appsgard is being incorporated and is not yet registered. Registration details will be published in the legal notice as soon as they are available.",
   },
   statusRegistered: {
     fr: "Appsgard est une société par actions simplifiée unipersonnelle (SASU) de droit français. Ses informations légales figurent dans les mentions légales.",

@@ -34,8 +34,10 @@ const c = {
       id: "suppression-compte",
       q: { fr: "Comment supprimer mon compte et mes données ?", en: "How do I delete my account and my data?" },
       a: {
-        fr: html`Écrivez à <a href="${mailto(site.emails.privacy, "Suppression de compte")}">${site.emails.privacy}</a> depuis l'adresse e-mail associée à votre compte, en précisant le produit concerné (par exemple LeBanc). Nous confirmons la suppression du compte et des données associées, sous réserve des données que la loi nous impose de conserver. Les modalités détaillées figurent dans la politique de confidentialité du produit.`,
-        en: html`Write to <a href="${mailto(site.emails.privacy, "Account deletion")}">${site.emails.privacy}</a> from the email address linked to your account, stating the product concerned (for example LeBanc). We will confirm the deletion of the account and associated data, except for data we are legally required to keep. Full details are available in the product's privacy policy.`,
+        fr: html`<p>Pour LeBanc, la suppression de votre compte doit pouvoir se faire directement depuis l'application, et une page web dédiée, publiée par LeBanc, doit permettre de la demander sans réinstaller l'application. Ces parcours sont en cours de mise en place avant la publication sur les stores ; les modalités définitives, y compris les données conservées et leurs durées, figureront dans la <a href="https://lebanc.app/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de LeBanc<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+<p>Dès aujourd'hui, et pour tout autre produit, vous pouvez demander la suppression de votre compte et de vos données en écrivant à <a href="${mailto(site.emails.privacy, "Suppression de compte")}">${site.emails.privacy}</a> depuis l'adresse associée à votre compte, en précisant le produit concerné. Cette adresse permet d'exercer vos droits ; elle ne remplace pas la suppression intégrée à l'application.</p>`,
+        en: html`<p>For LeBanc, you should be able to delete your account directly from the app, and a dedicated web page, published by LeBanc, should let you request deletion without reinstalling the app. These journeys are being put in place before the store release; the final terms, including which data is kept and for how long, will be set out in <a href="https://lebanc.app/privacy" target="_blank" rel="noopener noreferrer">LeBanc's privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+<p>Today, and for any other product, you can request the deletion of your account and data by writing to <a href="${mailto(site.emails.privacy, "Account deletion")}">${site.emails.privacy}</a> from the address linked to your account, stating the product concerned. This address lets you exercise your rights; it does not replace in-app deletion.</p>`,
       },
     },
     {
@@ -95,8 +97,8 @@ function productSupport(lang) {
     {
       p: productById.lorkan,
       text: {
-        fr: "Lorkan est un projet interne et ne fait pas l'objet d'une assistance publique.",
-        en: "Lorkan is an internal project and is not publicly supported.",
+        fr: "Lorkan est un projet interne de R&D, non commercialisé : il ne fait l'objet d'aucune assistance publique.",
+        en: "Lorkan is an internal R&D project, not commercialised, and is not publicly supported.",
       },
       links: [],
     },
@@ -131,7 +133,7 @@ export function page(lang) {
       <div class="wrap wrap--narrow">
         ${sectionHead({ title: t(c.faqTitle, lang), id: "faq-title" })}
         <div class="faq">
-          ${c.faq.map((f) => html`<details class="faq__item" id="${f.id}"><summary>${t(f.q, lang)}</summary><p>${t(f.a, lang)}</p></details>`)}
+          ${c.faq.map((f) => html`<details class="faq__item" id="${f.id}"><summary>${t(f.q, lang)}</summary>${String(t(f.a, lang)).startsWith("<p>") ? t(f.a, lang) : html`<p>${t(f.a, lang)}</p>`}</details>`)}
         </div>
       </div>
     </section>

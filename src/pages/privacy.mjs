@@ -40,8 +40,8 @@ function sections(lang) {
       body: html`<p>${
         pending
           ? fr
-            ? "Le responsable du traitement est Appsgard, société en cours de constitution, représentée par son fondateur. Ses coordonnées complètes seront précisées dans les mentions légales dès son immatriculation."
-            : "The data controller is Appsgard, a company being incorporated, represented by its founder. Its full details will be given in the legal notice once it is registered."
+            ? `Tant que la société Appsgard n'est pas immatriculée, le responsable du traitement est ${site.company.currentPublisher}, fondateur du projet Appsgard, joignable à ${site.emails.privacy}. La SASU Appsgard deviendra responsable du traitement à compter de son immatriculation ; cette politique sera alors mise à jour.`
+            : `Until the Appsgard company is registered, the data controller is ${site.company.currentPublisher}, founder of the Appsgard project, who can be reached at ${site.emails.privacy}. The Appsgard SASU will become the data controller once registered; this policy will be updated accordingly.`
           : fr
             ? `Le responsable du traitement est ${site.company.legalName}, dont les coordonnées figurent dans les mentions légales.`
             : `The data controller is ${site.company.legalName}, whose details are given in the legal notice.`

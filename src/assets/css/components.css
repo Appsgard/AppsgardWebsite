@@ -1414,6 +1414,9 @@
 }
 
 .meta-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* WCAG 2.2 — 2.5.8 : cible ≥ 24 px (ici 44 px) */
   color: var(--p-ink);
 }
 

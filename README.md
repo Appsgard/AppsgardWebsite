@@ -24,6 +24,7 @@ npm run build   # génère dist/
 npm run check   # contrôles : liens, SEO, hreflang, CSP, invariants SquadMaster, contenus interdits
 npm test        # build + check
 npm run serve   # prévisualisation sur http://localhost:8080 (comportement Netlify)
+node scripts/preview-relative.mjs  # copie à chemins relatifs (prévisualisation hors Netlify)
 ```
 
 Node ≥ 20. Aucun `npm install` nécessaire pour le site.
@@ -69,7 +70,10 @@ La carte d'accueil, la page Produits, la page produit, le pied de page, l'assist
 - [Éléments juridiques à compléter](docs/JURIDIQUE-A-COMPLETER.md)
 - [Exigences Apple / Google](docs/STORES-APPLE-GOOGLE.md)
 - [Bilan des coûts](docs/COUTS.md)
+- [LeBanc : suppression de compte (Apple / Google)](docs/SUPPRESSION-COMPTE-LEBANC.md)
+- [LeParvis : intégration de l'identité officielle](docs/LEPARVIS-IDENTITE.md)
+- [SquadMaster : étude de licence](docs/LICENCE-SQUADMASTER.md)
 
 ## Licence
 
-© Appsgard — tous droits réservés. Polices DM Sans, Outfit et Cinzel sous licence SIL Open Font License 1.1 (`src/assets/fonts/`).
+© 2026 Lucas Gourmelon (projet Appsgard, SASU en cours de constitution) — tous droits réservés. Polices DM Sans, Outfit et Cinzel sous licence SIL Open Font License 1.1 (`src/assets/fonts/`).

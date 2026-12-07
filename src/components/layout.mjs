@@ -138,7 +138,7 @@ function footer(page) {
           </div>
         </div>
         <div class="site-footer__bottom">
-          <p>© ${year} ${site.name}${pending ? t({ fr: " — société en cours de constitution", en: " — company being incorporated" }, lang) : ""}. ${t(ui.rights, lang)}</p>
+          <p>© ${year} ${site.name}${pending ? t({ fr: " — SASU en cours de constitution, non encore immatriculée", en: " — SASU being incorporated, not yet registered" }, lang) : ""}. ${t(ui.rights, lang)}</p>
           <p>${t(ui.noTracking, lang)}</p>
         </div>
       </div>

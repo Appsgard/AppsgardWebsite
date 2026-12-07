@@ -1,4 +1,4 @@
-// Audit d'accessibilité axe-core (WCAG 2.1 A/AA) sur toutes les pages, en mobile et bureau.
+// Audit d'accessibilité axe-core (WCAG 2.2 A/AA) sur toutes les pages, en mobile et bureau.
 //   node a11y.cjs [baseUrl]
 const { chromium } = require("playwright");
 const fs = require("fs");
@@ -17,7 +17,7 @@ const pages = ["/", "/en/", "/produits", "/en/products", "/lebanc", "/en/lebanc"
       const page = await ctx.newPage();
       await page.goto(base + p, { waitUntil: "networkidle" });
       await page.addScriptTag({ content: axeSource });
-      const res = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] }));
+      const res = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }));
       for (const v of res.violations) {
         total++;
         console.log(`✗ [${vp.width}] ${p} ${v.id} (${v.impact}) : ${v.help}`);
@@ -28,6 +28,6 @@ const pages = ["/", "/en/", "/produits", "/en/products", "/lebanc", "/en/lebanc"
     await ctx.close();
   }
   await browser.close();
-  console.log(total ? `${total} violation(s)` : `✓ axe-core : 0 violation WCAG 2.1 AA sur ${pages.length} pages × 2 formats`);
+  console.log(total ? `${total} violation(s)` : `✓ axe-core : 0 violation WCAG 2.2 AA sur ${pages.length} pages × 2 formats`);
   process.exit(total ? 1 : 0);
 })();

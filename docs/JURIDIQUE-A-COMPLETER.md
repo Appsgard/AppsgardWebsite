@@ -2,26 +2,38 @@
 
 > Ce document n'est pas un avis juridique. Faites valider les mentions définitives par votre expert-comptable ou un conseil avant publication.
 
-## Situation actuelle (publiée par défaut)
+## Situation actuelle (avant immatriculation) — publiée par défaut
 
-`src/data/site.mjs` → `company.status: "pending"`. Le site affiche alors :
+`src/data/site.mjs` → `company.status: "pending"`. Le site distingue strictement **aujourd'hui** et **la société à venir** :
 
-- « Appsgard — société par actions simplifiée unipersonnelle (SASU) de droit français **en cours de constitution**, non encore immatriculée » ;
-- capital, siège, RCS/SIREN, TVA : « publié dès l'immatriculation » ;
-- éditeur : « Appsgard (société en cours de constitution), représentée par son fondateur » ;
-- directeur de la publication : « Le fondateur d'Appsgard » ;
-- hébergeur : Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (adresse vérifiée sur netlify.com le 7/12/2026).
+| Rubrique | Contenu publié |
+|---|---|
+| Encadré | Appsgard est **le nom d'un projet d'entreprise**. La SASU n'est **pas encore immatriculée** : elle n'a pas d'existence juridique et ne dispose ni de SIREN, ni de RCS, ni de numéro de TVA. Jusqu'à l'immatriculation, le site est édité par le fondateur, à titre personnel. |
+| Éditeur | Lucas Gourmelon, fondateur du projet Appsgard (personne physique) |
+| Directeur de la publication | Lucas Gourmelon |
+| Contact | contact@appsgard.com |
+| Société à venir | forme envisagée (SASU) ; capital, siège, RCS/SIREN et TVA « publiés dès l'immatriculation » |
+| Hébergeur | Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (vérifié le 7/12/2026) |
+| Confidentialité | Responsable du traitement : Lucas Gourmelon jusqu'à l'immatriculation, puis la SASU |
+| Pied de page | « © 2026 Appsgard — SASU en cours de constitution, non encore immatriculée » |
 
-Aucun numéro, aucune adresse personnelle, aucun nom n'est publié.
+**Non publiés** : adresse, téléphone, numéros, informations provisoires. Le contrôle `npm run check` échoue si un numéro de téléphone, une adresse postale (hors CNIL et hébergeur) ou un identifiant juridique chiffré apparaît.
 
-### ⚠️ Point à arbitrer avant la mise en production
+### Analyse : quelles mentions sont exigées aujourd'hui ?
 
-L'article 6 III de la LCEN impose à un éditeur **professionnel** d'indiquer ses nom et prénom (personne physique) ou sa dénomination (personne morale) ainsi que le nom du **directeur de la publication**. Tant que la société n'existe pas, le fondateur est l'éditeur réel du site. Deux options :
+Texte applicable : l'**article 1-1 de la LCEN** (loi n° 2004-575), qui reprend l'ancien article 6 III depuis la loi SREN du 21 mai 2024. La sanction est prévue à l'article 1-2 : jusqu'à 1 an d'emprisonnement et 75 000 € d'amende pour une personne physique. Une source de praticien annonce un **transfert de ces dispositions dans le Code de la consommation au 1er septembre 2026** (adaptation au DSA). Je n'ai pas pu le confirmer sur Légifrance. **Faites vérifier la référence en vigueur** : le contenu des obligations, lui, n'a pas changé.
 
-1. **Publier le nom du fondateur** comme directeur de la publication (renseigner `company.publicationDirector`) — option la plus sûre juridiquement ;
-2. Conserver la formulation actuelle jusqu'à l'immatriculation (quelques semaines), en acceptant un risque faible.
+1. **Éditeur personne physique « professionnel »** (art. 1-1, I, 1°) : **nom, prénoms, domicile et numéro de téléphone**, plus le numéro d'immatriculation s'il en a un, le **directeur de la publication** et l'hébergeur.
+2. **Éditeur « à titre non professionnel »** (art. 1-1, II) : peut ne publier que l'**identité de l'hébergeur**, à condition de lui avoir communiqué son identité (c'est le cas : compte Netlify au nom du fondateur).
 
-Le choix vous appartient ; rien n'est publié sans votre validation.
+Lecture appliquée au site :
+- Appsgard n'a pas d'activité commerciale immatriculée et ne vend rien sur appsgard.com. Le site présente toutefois des produits dans une **démarche entrepreneuriale**, et LeBanc est en bêta publique : un juge pourrait qualifier l'activité de **professionnelle**.
+- Le **nom du directeur de la publication** n'est donc pas strictement exigé dans le régime non professionnel, mais il l'est dans le régime professionnel. Je l'ai **publié** (Lucas Gourmelon), conformément à votre décision : c'est l'option prudente, sans inconvénient, et elle se modifie sur une ligne (`currentPublisher` / `publicationDirector` dans `site.mjs`).
+- ⚠️ **Écart résiduel** : dans le régime professionnel, la loi exige aussi **domicile et téléphone**, que vous n'avez pas validés. Trois options, à décider (de préférence avec votre conseil) :
+  1. **Statu quo jusqu'à l'immatriculation** : nom publié, adresse et téléphone non publiés. Le risque est faible et la durée courte (au plus quelques semaines) ;
+  2. publier une **adresse de correspondance** et un numéro que vous acceptez de rendre publics. Une domiciliation payante est exclue, faute de budget ;
+  3. assumer le **régime non professionnel** jusqu'à l'immatriculation. Le nom resterait publié, ce qui est autorisé.
+- Après immatriculation, l'adresse publiée sera celle du **siège**. Elle sera votre adresse personnelle si la SASU y est domiciliée : décision à prendre au moment des statuts.
 
 ## Après immatriculation
 
@@ -53,10 +65,25 @@ Le numéro D-U-N-S n'est pas publié (inutile au public) ; le champ `duns` sert 
 
 ## Engagements créés par le site (à honorer)
 
-- **Suppression de compte** (`/support#suppression-compte`) : les demandes envoyées à `privacy@appsgard.com` doivent être traitées (délai légal : 1 mois). Cette page peut servir d'« URL de suppression de compte » dans Google Play Console si LeBanc ne propose pas de page dédiée.
-- **Signalement de vulnérabilité** : `support@appsgard.com` (également dans `/.well-known/security.txt`, à renouveler avant sa date d'expiration — automatique à chaque build).
+- **Suppression de compte** (`/support#suppression-compte`) : la FAQ précise que, pour LeBanc, la suppression doit se faire **dans l'application** et via une **page web publiée par LeBanc**. L'adresse `privacy@` reste un moyen d'exercer ses droits RGPD (réponse sous un mois), **pas** une URL de suppression à déclarer aux stores. Voir [`SUPPRESSION-COMPTE-LEBANC.md`](SUPPRESSION-COMPTE-LEBANC.md).
+- **Signalement de vulnérabilité** : `support@appsgard.com`, également dans `/.well-known/security.txt`. Le fichier expire après un an et se renouvelle à chaque build.
 - **Droits RGPD** : réponse sous un mois à `privacy@appsgard.com`.
+
+## Adresses de contact publiées (vérifiées le 7/12/2026)
+
+Les adresses publiées sont `contact@`, `support@` et `privacy@appsgard.com`. Aucune adresse administrative n'est exposée : un contrôle automatique interdit `admin@`, `billing@`, `developer@` et les adresses personnelles.
+
+DNS : MX OVH (mx1/mx2/mx3.mail.ovh.net) et SPF `v=spf1 include:mx.ovh.com -all`. Aucun enregistrement **DMARC**.
+
+**Tests à faire par vous** (je n'envoie pas d'e-mails) :
+
+1. Depuis une adresse extérieure, écrire à chacune des 3 adresses → vérifier la réception dans Gmail.
+2. **Répondre** depuis Gmail avec l'identité `@appsgard.com`, puis ouvrir l'en-tête du message reçu (« Afficher l'original »). Le message doit afficher `SPF: PASS`.
+   - Si Gmail envoie via ses propres serveurs, le SPF actuel (`-all`, OVH uniquement) **échoue**, et vos réponses risquent d'arriver en spam.
+   - Correctif gratuit : dans Gmail, *Paramètres → Comptes → Envoyer des e-mails en tant que*, utiliser le **SMTP OVH** (`ssl0.ovh.net`, port 465) si vos adresses sont de vraies boîtes OVH.
+   - Autre correctif : ajouter `include:_spf.google.com` au SPF. C'est une modification DNS, à décider par vous.
+3. Facultatif et gratuit : ajouter un enregistrement DMARC en surveillance, `_dmarc.appsgard.com TXT "v=DMARC1; p=none"`. Modification DNS, non réalisée.
 
 ## Licence SquadMaster
 
-Le dépôt `Leidvor/SquadMaster` est présenté comme open source mais **ne contient pas de fichier LICENSE**. Sans licence, le code est juridiquement « tous droits réservés ». Recommandation : ajouter une licence (MIT, GPL-3.0…) au dépôt. Le site se contente d'indiquer que « sa réutilisation est régie par les conditions indiquées dans son dépôt ».
+Le dépôt n'a pas de fichier LICENSE et contient 637 portraits appartenant à Ankama. L'étude complète et la recommandation figurent dans [`LICENCE-SQUADMASTER.md`](LICENCE-SQUADMASTER.md). Aucune licence n'a été ajoutée. Le site indique seulement que la réutilisation du code « est régie par les conditions indiquées dans son dépôt ».

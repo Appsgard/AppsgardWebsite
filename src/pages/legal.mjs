@@ -30,24 +30,27 @@ function publisher(lang) {
     ${notice(
       html`<p>${t(
         {
-          fr: "Appsgard est une société par actions simplifiée unipersonnelle (SASU) de droit français en cours de constitution. Elle n'est pas encore immatriculée au registre du commerce et des sociétés : elle ne dispose donc, à ce jour, ni de numéro SIREN, ni de numéro RCS, ni de numéro de TVA intracommunautaire.",
-          en: "Appsgard is a French simplified joint-stock company with a single shareholder (SASU) currently being incorporated. It is not yet registered with the French Trade and Companies Register and therefore has, at this stage, no SIREN, RCS or EU VAT number.",
+          fr: "Appsgard est aujourd'hui le nom d'un projet d'entreprise. La société par actions simplifiée unipersonnelle (SASU) Appsgard n'est pas encore immatriculée au registre du commerce et des sociétés : elle n'a pas encore d'existence juridique et ne dispose ni de numéro SIREN, ni de numéro RCS, ni de numéro de TVA intracommunautaire. Jusqu'à son immatriculation, le site est édité par le fondateur du projet, à titre personnel.",
+          en: "Appsgard is currently the name of a business project. The French simplified joint-stock company with a single shareholder (SASU) Appsgard is not yet registered with the Trade and Companies Register: it does not yet exist as a legal entity and has no SIREN, RCS or EU VAT number. Until it is registered, the website is published by the project's founder in a personal capacity.",
         },
         lang
       )}</p>`,
       { iconName: "info" }
     )}
+    <h3 class="h3">${t({ fr: "Situation actuelle", en: "Current situation" }, lang)}</h3>
     <dl>
       <dt>${t({ fr: "Éditeur", en: "Publisher" }, lang)}</dt>
-      <dd>${t({ fr: "Appsgard (société en cours de constitution), représentée par son fondateur", en: "Appsgard (company being incorporated), represented by its founder" }, lang)}</dd>
-      <dt>${t({ fr: "Forme juridique envisagée", en: "Intended legal form" }, lang)}</dt><dd>${t(site.company.legalForm, lang)}</dd>
+      <dd>${t({ fr: `${co.currentPublisher}, fondateur du projet Appsgard (personne physique)`, en: `${co.currentPublisher}, founder of the Appsgard project (private individual)` }, lang)}</dd>
+      <dt>${t({ fr: "Directeur de la publication", en: "Publication director" }, lang)}</dt><dd>${co.publicationDirector}</dd>
+      <dt>${t({ fr: "Contact", en: "Contact" }, lang)}</dt><dd><a href="mailto:${site.emails.contact}">${site.emails.contact}</a></dd>
+    </dl>
+    <h3 class="h3">${t({ fr: "Société à venir", en: "Future company" }, lang)}</h3>
+    <dl>
+      <dt>${t({ fr: "Forme juridique envisagée", en: "Intended legal form" }, lang)}</dt><dd>${t(co.legalForm, lang)}</dd>
       <dt>${t({ fr: "Capital social", en: "Share capital" }, lang)}</dt><dd>${pendingTag}</dd>
       <dt>${t({ fr: "Siège social", en: "Registered office" }, lang)}</dt><dd>${pendingTag}</dd>
       <dt>${t({ fr: "RCS / SIREN", en: "RCS / SIREN" }, lang)}</dt><dd>${pendingTag}</dd>
       <dt>${t({ fr: "N° de TVA intracommunautaire", en: "EU VAT number" }, lang)}</dt><dd>${pendingTag}</dd>
-      <dt>${t({ fr: "Contact", en: "Contact" }, lang)}</dt><dd><a href="mailto:${site.emails.contact}">${site.emails.contact}</a></dd>
-      <dt>${t({ fr: "Directeur de la publication", en: "Publication director" }, lang)}</dt>
-      <dd>${site.company.publicationDirector ?? t({ fr: "Le fondateur d'Appsgard", en: "The founder of Appsgard" }, lang)}</dd>
     </dl>`;
 }
 
