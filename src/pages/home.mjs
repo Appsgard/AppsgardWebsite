@@ -231,7 +231,7 @@ export function page(lang) {
     updated: "2026-12-07",
     title: t(c.title, lang),
     description: t(c.description, lang),
-    image: "/og/appsgard.png",
+    image: lang === "en" ? "/og/appsgard-en.png" : "/og/appsgard.png",
     imageAlt: "Appsgard — Tech from the realm of the gods",
     jsonld: [
       {

@@ -186,14 +186,14 @@
   --p-on-fill: #1a1304;
 }
 
-/* Lorkan — signal turquoise (projet interne) */
+/* Lorkan — couleurs du logo officiel : bleu nuit #031226 et or #E6B345 (dépôt lorkan-core) */
 [data-theme="lorkan"] {
-  --p-accent: #7fe3d3;
-  --p-fill: #17625a;
-  --p-on-fill: #ffffff;
-  --p-tint: rgba(127, 227, 211, 0.06);
-  --p-line: rgba(127, 227, 211, 0.28);
-  --p-glow: rgba(127, 227, 211, 0.18);
+  --p-accent: #e6b345;
+  --p-fill: #e6b345;
+  --p-on-fill: #031226;
+  --p-tint: rgba(36, 86, 160, 0.14);
+  --p-line: rgba(230, 179, 69, 0.32);
+  --p-glow: rgba(36, 86, 160, 0.3);
 }
 
 /* SquadMaster — émeraude de l'application */

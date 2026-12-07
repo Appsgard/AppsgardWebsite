@@ -13,7 +13,7 @@ const abs = (path) => (path.startsWith("http") ? path : site.url + path);
 function head(page) {
   const { lang } = page;
   const canonical = abs(page.canonical ?? page.route);
-  const image = abs(page.image ?? "/og/appsgard.png");
+  const image = abs(page.image ?? (lang === "en" ? "/og/appsgard-en.png" : "/og/appsgard.png"));
   const ogTitle = page.ogTitle ?? page.title;
   const ogDescription = page.ogDescription ?? page.description;
   const twTitle = page.twitterTitle ?? ogTitle;

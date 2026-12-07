@@ -1215,6 +1215,17 @@ h3 > .card__link {
   opacity: 0.38;
 }
 
+/* Arche portant un logo produit (Lorkan) */
+.arch--logo > svg.art--logo {
+  width: 46%;
+  border-radius: 22%;
+  box-shadow: 0 18px 50px rgba(3, 18, 38, 0.8), 0 0 60px var(--p-glow);
+}
+
+.card--product .card__media--art .arch--logo svg {
+  width: 50%;
+}
+
 /* Fenêtre d'application (capture Windows) */
 .frame--window {
   border-radius: var(--r);

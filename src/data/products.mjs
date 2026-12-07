@@ -264,7 +264,7 @@ export const products = [
         fr: "Lorkan est un projet interne de recherche et développement d'Appsgard, non commercialisé : une orchestration intelligente combinant local et cloud.",
         en: "Lorkan is an internal Appsgard research and development project, not commercialised: intelligent orchestration combining local and cloud.",
       },
-      image: "/og/lorkan.png",
+      image: { fr: "/og/lorkan.png", en: "/og/lorkan-en.png" },
     },
     intro: {
       fr: "Lorkan explore une question simple : comment confier des tâches complexes à un système autonome tout en gardant la maîtrise de ses données et de ses décisions ? Le projet coordonne des capacités d'intelligence artificielle exécutées localement ou dans le cloud, en choisissant la plus adaptée à chaque étape.",

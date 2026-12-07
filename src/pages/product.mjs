@@ -6,8 +6,8 @@ import { products } from "../data/products.mjs";
 import { href } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumb, breadcrumbLd } from "../components/layout.mjs";
-import { productMark } from "../components/marks.mjs";
-import { decor, lebancDuo, lebancFeaturesShot, civicArt, orchestrationArt } from "../components/visuals.mjs";
+import { productMark, lorkanSvg } from "../components/marks.mjs";
+import { decor, lebancDuo, lebancFeaturesShot, civicArt } from "../components/visuals.mjs";
 import { sectionHead, statusBadge, badge, featureGrid, callout, productCard, extLink, mailto, cta } from "../components/blocks.mjs";
 
 const L = {
@@ -43,7 +43,7 @@ function visual(p, lang) {
         <figcaption class="figure-caption figure-caption--bare figure-caption--center">${t(L.leparvisArt, lang)}</figcaption>
       </figure>`;
     case "lorkan":
-      return html`<div class="arch arch--art arch--hero">${orchestrationArt()}</div>`;
+      return html`<div class="arch arch--art arch--logo arch--hero">${lorkanSvg(240, "art art--logo")}</div>`;
     default:
       return "";
   }
@@ -195,7 +195,7 @@ export function page(p, lang) {
     updated: p.updated,
     title: t(p.seo.title, lang),
     description: t(p.seo.description, lang),
-    image: p.seo.image,
+    image: t(p.seo.image, lang),
     imageAlt: p.seo.image ? `${p.name} — ${t(p.tagline, lang)}` : undefined,
     jsonld,
     content,

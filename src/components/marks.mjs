@@ -2,7 +2,7 @@ import { html, raw } from "../lib/html.mjs";
 import { asset } from "../lib/assets.mjs";
 
 // Marques produits. LeBanc et SquadMaster utilisent leurs logos officiels ;
-// Lorkan (projet interne) dispose d'une marque provisoire en SVG ; LeParvis
+// Lorkan utilise son logo officiel (dépôt lorkan-core) ; LeParvis
 // d'un pictogramme générique en attendant l'intégration de sa charte officielle.
 
 // LeParvis : son identité visuelle officielle existe déjà mais ses fichiers
@@ -16,17 +16,11 @@ const leparvisSvg = (size) =>
   </g>
 </svg>`);
 
-const lorkanSvg = (size) =>
-  raw(`<svg class="mark mark--lorkan" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#0d1716" stroke="#7fe3d3" stroke-opacity=".35" stroke-width="2"/>
-  <circle cx="32" cy="32" r="17" fill="none" stroke="#7fe3d3" stroke-opacity=".35" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="8.5" fill="none" stroke="#7fe3d3" stroke-width="2"/>
-  <circle cx="32" cy="32" r="3.5" fill="#bff3ea"/>
-  <circle cx="32" cy="15" r="3.5" fill="#7fe3d3"/>
-  <circle cx="46.7" cy="40.5" r="3.5" fill="#7fe3d3"/>
-  <circle cx="17.3" cy="40.5" r="3.5" fill="#7fe3d3"/>
-  <path d="M32 18.5V28.5M43.7 38.7 35 33.8M20.3 38.7 29 33.8" stroke="#e8f6f3" stroke-opacity=".55" stroke-width="1.5"/>
-</svg>`);
+// Lorkan : logo officiel, repris tel quel de Leidvor/lorkan-core (app/web/brand/favicon.svg).
+// Copie de référence : tools/sources/lorkan-logo.svg
+const LORKAN_LOGO = `<rect width="512" height="512" rx="92.2" fill="#031226"/><g transform="translate(256.0 258.30) scale(0.48)"><path d="M361.97 128.18A384 384 0 0 1 102.62 370.03M-102.62 370.03A384 384 0 0 1 -361.97 128.18M-373.39 -89.64A384 384 0 0 1 -140.74 -357.28M140.74 -357.28A384 384 0 0 1 373.39 -89.64" fill="none" stroke="#E6B345" stroke-width="70" stroke-linecap="round"/><path d="M102 -425L-48 -307L-209 217L219 217L323 78L-19 78Z" fill="#FFFFFF"/></g>`;
+export const lorkanSvg = (size, className = "mark mark--lorkan") =>
+  raw(`<svg class="${className}" width="${size}" height="${size}" viewBox="0 0 512 512" aria-hidden="true" focusable="false">${LORKAN_LOGO}</svg>`);
 
 /** Marque carrée (cartes produits). */
 export function productMark(product, size = 56) {

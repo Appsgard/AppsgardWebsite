@@ -5,10 +5,11 @@
 // - Les décors sont purement décoratifs (aria-hidden) et sans style inline (CSP).
 // - LeBanc et SquadMaster : captures réelles de leurs interfaces publiques.
 // - LeParvis : illustration d'ambiance générique (PAS un logo ni une charte LeParvis).
-// - Lorkan : illustration abstraite ; aucune information d'architecture réelle.
+// - Lorkan : logo officiel ; aucune information d'architecture.
 import { html, raw } from "../lib/html.mjs";
 import { asset } from "../lib/assets.mjs";
 import { t } from "../lib/i18n.mjs";
+import { lorkanSvg } from "./marks.mjs";
 
 /* ------------------------------------------------------------------------
    Décors
@@ -92,26 +93,6 @@ export function civicArt({ className = "" } = {}) {
 </svg>`);
 }
 
-/** Lorkan — orchestration abstraite : un noyau, des orbites, des capacités. */
-export function orchestrationArt({ className = "" } = {}) {
-  const nodes = [
-    [200, 62], [318, 120], [318, 236], [200, 292], [82, 236], [82, 120],
-  ];
-  return raw(`<svg class="art art--nodes${className ? ` ${className}` : ""}" viewBox="0 0 400 350" aria-hidden="true" focusable="false">
-  <g fill="none" stroke="currentColor" stroke-width="1.4">
-    <circle class="art__soft" cx="200" cy="177" r="136"/>
-    <circle class="art__soft" cx="200" cy="177" r="88" stroke-dasharray="3 7"/>
-    <circle cx="200" cy="177" r="36"/>
-    ${nodes.map(([x, y]) => `<path class="art__soft" d="M200 177 ${x} ${y}"/>`).join("")}
-    <path class="art__soft" d="M200 62 318 120 318 236 200 292 82 236 82 120z"/>
-  </g>
-  <g class="art__accent" fill="currentColor">
-    <circle cx="200" cy="177" r="12"/>
-    ${nodes.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? 7 : 9}"/>`).join("")}
-  </g>
-</svg>`);
-}
-
 /* ------------------------------------------------------------------------
    Captures réelles
    ------------------------------------------------------------------------ */
@@ -189,7 +170,7 @@ export function productMedia(p, lang, { context = "card" } = {}) {
     case "leparvis":
       return html`<div class="arch arch--art">${civicArt()}</div>`;
     case "lorkan":
-      return html`<div class="arch arch--art">${orchestrationArt()}</div>`;
+      return html`<div class="arch arch--art arch--logo">${lorkanSvg(160, "art art--logo")}</div>`;
     default:
       throw new Error(`Pas de visuel pour ${p.id}`);
   }
