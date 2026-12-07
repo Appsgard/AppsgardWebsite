@@ -4,7 +4,7 @@ import { site } from "../data/site.mjs";
 import { href, routes } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumbLd } from "../components/layout.mjs";
-import { pageHero, sectionHead, notice, mailto } from "../components/blocks.mjs";
+import { pageHero, sectionHead, callout, mailto } from "../components/blocks.mjs";
 
 const c = {
   title: { fr: "Contact — Appsgard", en: "Contact — Appsgard" },
@@ -15,8 +15,8 @@ const c = {
   eyebrow: { fr: "Nous écrire", en: "Get in touch" },
   h1: { fr: "Contact", en: "Contact" },
   lead: {
-    fr: "Choisissez l'adresse correspondant à votre demande : elle sera traitée plus rapidement. Nous répondons en français et en anglais.",
-    en: "Choose the address that matches your request so we can handle it faster. We reply in French and English.",
+    fr: "Trois adresses, trois sujets. Choisir la bonne permet à votre message d'arriver directement à la bonne personne.",
+    en: "Three addresses, three topics. Picking the right one sends your message straight to the right person.",
   },
   cards: [
     {
@@ -66,21 +66,23 @@ export function page(lang) {
       <div class="wrap">
         <div class="grid grid--3">
           ${c.cards.map(
-            (card, i) => html`<div class="card contact-card reveal reveal--d${i + 1}">
-              <div class="card__icon">${icon(card.icon)}</div>
+            (card, i) => html`<div class="card card--feature card--interactive reveal reveal--d${i + 1}">
+              <div class="icon-tile icon-tile--lg">${icon(card.icon)}</div>
               <h2 class="h3">${t(card.title, lang)}</h2>
               <p>${t(card.text, lang)}</p>
-              <a class="contact-card__email" href="${mailto(site.emails[card.key], t(card.subject, lang))}">${site.emails[card.key]}</a>
+              <p class="card__footer"><a class="card__link link-arrow" href="${mailto(site.emails[card.key], t(card.subject, lang))}">${site.emails[card.key]} ${icon("arrow")}</a></p>
             </div>`
           )}
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="tips-title">
-      <div class="wrap wrap--narrow">
-        ${sectionHead({ title: t(c.tipsTitle, lang), id: "tips-title" })}
-        ${notice(html`<ul>${c.tips.map((tip) => html`<li>${t(tip, lang)}</li>`)}</ul>
-          <p>${t({ fr: "Pour une question d'utilisation, consultez d'abord la page", en: "For usage questions, first check the" }, lang)} <a href="${href("support", lang)}">${t(ui.support, lang)}</a>.</p>`)}
+    <section class="section section--band" aria-labelledby="tips-title">
+      <div class="wrap split split--even">
+        ${sectionHead({ eyebrow: t({ fr: "Conseils", en: "Tips" }, lang), title: t(c.tipsTitle, lang), text: t({ fr: "Nous répondons en français et en anglais.", en: "We reply in French and English." }, lang), id: "tips-title" })}
+        <div class="reveal reveal--d1">
+          <ul class="checklist">${c.tips.map((tip) => html`<li>${t(tip, lang)}</li>`)}</ul>
+          ${callout(html`<p>${t({ fr: "Pour une question d'utilisation, consultez d'abord la page", en: "For usage questions, first check the" }, lang)} <a href="${href("support", lang)}">${t(ui.support, lang)}</a>.</p>`, { iconName: "lifebuoy" })}
+        </div>
       </div>
     </section>
   `;

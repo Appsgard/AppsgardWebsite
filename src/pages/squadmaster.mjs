@@ -3,6 +3,8 @@
 // l'URL canonique, les balises Open Graph / Twitter, les données structurées et les textes
 // de la page historique (commit 3cca196). Toute modification doit être faite en connaissance
 // de cause — `npm run check` vérifie ces invariants.
+// Seul écart volontaire : « open source » remplacé par « gratuit » tant que la licence et les
+// ressources tierces ne sont pas clarifiées (docs/LICENCE-SQUADMASTER.md).
 import { html, raw } from "../lib/html.mjs";
 import { t, ui } from "../lib/i18n.mjs";
 import { asset } from "../lib/assets.mjs";
@@ -10,7 +12,10 @@ import { productById, products } from "../data/products.mjs";
 import { href } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumb, breadcrumbLd } from "../components/layout.mjs";
-import { statusBadge, extLink, productCard, sectionHead } from "../components/blocks.mjs";
+import { statusBadge, productCard, sectionHead, callout } from "../components/blocks.mjs";
+import { decor, squadmasterShot } from "../components/visuals.mjs";
+
+const FEATURE_ICONS = ["layers", "users", "sparkle", "lifebuoy"];
 
 const GH = "https://github.com/Leidvor/SquadMaster";
 const DISCORD = "https://discord.gg/9C4y6Tyuex";
@@ -18,9 +23,9 @@ const DISCORD = "https://discord.gg/9C4y6Tyuex";
 export const SEO_FR = {
   title: "SquadMaster - Organizer Dofus Unity et outil multicompte | Appsgard",
   description:
-    "SquadMaster est un organizer Dofus Unity open source pour Windows : fenêtres, raccourcis, équipes et invitations, alternative à Dofus Organizer et nAiO.",
+    "SquadMaster est un organizer Dofus Unity gratuit pour Windows : fenêtres, raccourcis, équipes et invitations, alternative à Dofus Organizer et nAiO.",
   social:
-    "SquadMaster est un organizer Dofus Unity open source pour Windows : gestion des fenêtres, raccourcis globaux, équipes, personnages et invitations de groupe. Une alternative moderne à Dofus Organizer et nAiO Organizer.",
+    "SquadMaster est un organizer Dofus Unity gratuit pour Windows : gestion des fenêtres, raccourcis globaux, équipes, personnages et invitations de groupe. Une alternative moderne à Dofus Organizer et nAiO Organizer.",
   canonical: "https://appsgard.com/squadmaster",
   image: "https://appsgard.com/Logo_v4.png",
 };
@@ -31,7 +36,7 @@ export const JSONLD_FR = {
   name: "SquadMaster",
   alternateName: ["Squad Master", "SquadMasters", "Organizer Dofus", "Dofus Organizer alternative", "nAiO Organizer alternative"],
   description:
-    "SquadMaster est un organizer Dofus Unity open source pour Windows, pensé pour le multicompte : gestion des fenêtres, raccourcis globaux, personnages, équipes et invitations de groupe.",
+    "SquadMaster est un organizer Dofus Unity gratuit pour Windows, pensé pour le multicompte : gestion des fenêtres, raccourcis globaux, personnages, équipes et invitations de groupe.",
   applicationCategory: "GameApplication",
   operatingSystem: "Windows 10, Windows 11",
   isAccessibleForFree: true,
@@ -46,14 +51,14 @@ export const JSONLD_FR = {
 const SEO_EN = {
   title: "SquadMaster - Dofus Unity organizer and multi-account tool | Appsgard",
   description:
-    "SquadMaster is an open-source Dofus Unity organizer for Windows: windows, hotkeys, teams and invitations, an alternative to Dofus Organizer and nAiO.",
+    "SquadMaster is a free Dofus Unity organizer for Windows: windows, hotkeys, teams and invitations, an alternative to Dofus Organizer and nAiO.",
   social:
-    "SquadMaster is an open-source Dofus Unity organizer for Windows: window management, global hotkeys, teams, characters and group invitations. A modern alternative to Dofus Organizer and nAiO Organizer.",
+    "SquadMaster is a free Dofus Unity organizer for Windows: window management, global hotkeys, teams, characters and group invitations. A modern alternative to Dofus Organizer and nAiO Organizer.",
 };
 
 const C = {
   fr: {
-    lead: html`SquadMaster est un organizer Dofus Unity open source pour <strong>Windows</strong>, pensé
+    lead: html`SquadMaster est un organizer Dofus Unity gratuit pour <strong>Windows</strong>, pensé
           pour les joueurs multicompte. Il permet de gérer les fenêtres, les personnages, les équipes,
           les <strong>raccourcis globaux</strong> et les invitations de groupe. C’est une alternative
           moderne à Dofus Organizer et nAiO Organizer, développée par Appsgard.`,
@@ -105,7 +110,7 @@ const C = {
     altText: html`Beaucoup de joueurs Dofus multicompte ont utilisé ou recherchent encore Dofus Organizer,
             nAiO ou nAiO Organizer pour gérer leurs fenêtres, raccourcis et personnages.
             SquadMaster répond au même besoin pour <strong>Dofus Unity</strong>, avec une application
-            Windows récente, open source et pensée pour les usages actuels du multicompte.`,
+            Windows récente, gratuite et pensée pour les usages actuels du multicompte.`,
     disclaimer: `SquadMaster n’est pas affilié à Ankama, Dofus Organizer ou nAiO. Il s’agit d’un outil
             indépendant développé par Appsgard.`,
     faqTitle: "Questions fréquentes",
@@ -114,11 +119,11 @@ const C = {
               fenêtres, les raccourcis, les personnages, les équipes et les invitations en
               multicompte — une alternative moderne, pas un remplaçant officiel de Dofus Organizer.`],
       ["SquadMaster remplace-t-il nAiO Organizer ?", `SquadMaster peut répondre aux mêmes usages courants (fenêtres, raccourcis, personnages,
-              équipes) sur Dofus Unity. C’est une alternative récente et open source, sans lien avec
+              équipes) sur Dofus Unity. C’est une alternative récente et gratuite, sans lien avec
               nAiO ou nAiO Organizer.`],
       ["SquadMaster fonctionne-t-il avec Dofus Unity ?", `Oui. SquadMaster détecte les clients Dofus Unity ouverts sur Windows et s’appuie sur le
               titre des fenêtres pour identifier les personnages connectés.`],
-      ["SquadMaster est-il gratuit ?", `Oui. SquadMaster est open source et gratuit. Le code source et les releases sont
+      ["SquadMaster est-il gratuit ?", `Oui. SquadMaster est gratuit. Le code source et les releases sont
               disponibles sur GitHub.`],
       ["SquadMaster est-il lié à Ankama ?", `Non. SquadMaster n’est pas affilié à Ankama. C’est un outil indépendant développé par
               Appsgard pour faciliter le multicompte sur Dofus Unity.`],
@@ -133,7 +138,7 @@ const C = {
     helpText: html`Signalez un problème sur ${raw(`<a href="${GH}/issues" rel="noopener noreferrer" target="_blank">GitHub</a>`)} ou rejoignez la communauté sur ${raw(`<a href="${DISCORD}" rel="noopener noreferrer" target="_blank">Discord</a>`)}. Pensez à joindre le paquet support généré par l’application.`,
   },
   en: {
-    lead: html`SquadMaster is an open-source Dofus Unity organizer for <strong>Windows</strong>, built for
+    lead: html`SquadMaster is a free Dofus Unity organizer for <strong>Windows</strong>, built for
           multi-account players. It manages windows, characters, teams, <strong>global hotkeys</strong>
           and group invitations. It is a modern alternative to Dofus Organizer and nAiO Organizer,
           developed by Appsgard.`,
@@ -182,7 +187,7 @@ const C = {
     altTitle: "A modern alternative to Dofus Organizer and nAiO Organizer",
     altText: html`Many multi-account Dofus players have used, or are still looking for, Dofus Organizer,
             nAiO or nAiO Organizer to manage their windows, hotkeys and characters. SquadMaster
-            meets the same need for <strong>Dofus Unity</strong>, with a recent, open-source Windows
+            meets the same need for <strong>Dofus Unity</strong>, with a recent, free Windows
             app designed for today's multi-account play.`,
     disclaimer: `SquadMaster is not affiliated with Ankama, Dofus Organizer or nAiO. It is an independent
             tool developed by Appsgard.`,
@@ -192,11 +197,11 @@ const C = {
               hotkeys, characters, teams and invitations when multi-boxing — a modern alternative,
               not an official replacement for Dofus Organizer.`],
       ["Does SquadMaster replace nAiO Organizer?", `SquadMaster covers the same everyday needs (windows, hotkeys, characters, teams) on
-              Dofus Unity. It is a recent, open-source alternative, unrelated to nAiO or nAiO
+              Dofus Unity. It is a recent, free alternative, unrelated to nAiO or nAiO
               Organizer.`],
       ["Does SquadMaster work with Dofus Unity?", `Yes. SquadMaster detects Dofus Unity clients running on Windows and uses window
               titles to identify the logged-in characters.`],
-      ["Is SquadMaster free?", `Yes. SquadMaster is open source and free. The source code and releases are available
+      ["Is SquadMaster free?", `Yes. SquadMaster is free. The source code and releases are available
               on GitHub.`],
       ["Is SquadMaster linked to Ankama?", `No. SquadMaster is not affiliated with Ankama. It is an independent tool developed by
               Appsgard to make Dofus Unity multi-account play easier.`],
@@ -222,105 +227,116 @@ export function page(lang) {
 
   const content = html`
     <header class="product-hero" data-theme="squadmaster">
+      ${decor({ circuits: ["a"] })}
       <div class="wrap">
         ${breadcrumb(lang, crumbs)}
-        <div class="product-hero__grid">
+        <div class="product-hero__grid product-hero__grid--balanced">
           <div>
-            <p>${statusBadge(p.status, lang)}</p>
-            <h1>SquadMaster</h1>
+            <div class="mark-row">
+              <picture>
+                <source type="image/webp" srcset="${asset("img/squadmaster-icon-128.webp")} 128w, ${asset("img/squadmaster-icon-256.webp")} 256w" sizes="72px" />
+                <img class="mark" src="${asset("img/squadmaster-icon-256.png")}" width="72" height="72" alt="${lang === "fr" ? "Logo SquadMaster" : "SquadMaster logo"}" />
+              </picture>
+              ${statusBadge(p.status, lang)}
+            </div>
+            <p class="eyebrow">${t(p.tagline, lang)}</p>
+            <h1 class="display">SquadMaster</h1>
             <p class="lead">${c.lead}</p>
-            <p class="lead">${c.lead2}</p>
+            <p>${c.lead2}</p>
           </div>
           <div class="product-hero__visual">
-            <picture>
-              <source type="image/webp" srcset="${asset("img/squadmaster-icon-256.webp")} 256w, ${asset("img/squadmaster-icon-480.webp")} 480w" sizes="240px" />
-              <img class="product-hero__mark" src="${asset("img/squadmaster-icon-256.png")}" width="240" height="240" alt="${lang === "fr" ? "Logo SquadMaster" : "SquadMaster logo"}" fetchpriority="high" />
-            </picture>
+            <figure class="stack">
+              ${squadmasterShot(lang, { eager: true })}
+              <figcaption class="figure-caption figure-caption--bare">${c.shotCaption}</figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </header>
 
     <div data-theme="squadmaster">
-      <section class="section">
+      <section class="section section--tight">
         <div class="wrap">
-          <div class="download-bar">
+          <div class="download-bar reveal">
             <p>
               <strong>${c.latest}</strong>
               <span id="release-tag"></span>
               ${c.downloadText}
             </p>
-            <a id="btn-download" class="btn btn--product" href="${GH}/releases/latest" rel="noopener noreferrer" target="_blank" data-label="${c.download}">${icon("download")} ${c.download}</a>
+            <a id="btn-download" class="btn btn--product btn--lg" href="${GH}/releases/latest" rel="noopener noreferrer" target="_blank" data-label="${c.download}">${icon("download")} ${c.download}</a>
           </div>
-          <p class="meta-links">
-            ${ext(`${GH}/releases`, c.allReleases)}
-            ${ext(GH, c.source)}
-            ${ext(DISCORD, "Discord")}
-          </p>
-
-          <div class="callout">${c.prereq}</div>
-
-          <figure class="screenshot reveal">
-            <picture>
-              <source type="image/webp" media="(max-width: 700px)" srcset="${asset("img/squadmaster-window-640.webp")}" />
-              <img src="${asset("img/squadmaster-window-1238.webp")}" width="1238" height="857" alt="${c.shotAlt}" loading="lazy" decoding="async" />
-            </picture>
-            <figcaption>${c.shotCaption}</figcaption>
-          </figure>
+          <ul class="link-list meta-links">
+            <li>${ext(`${GH}/releases`, html`${icon("external")} ${c.allReleases}`)}</li>
+            <li>${ext(GH, html`${icon("github")} ${c.source}`)}</li>
+            <li>${ext(DISCORD, html`${icon("message")} Discord`)}</li>
+          </ul>
+          ${callout(c.prereq, { iconName: "info" })}
         </div>
       </section>
 
       <section class="section" aria-labelledby="what-title">
         <div class="wrap">
-          ${sectionHead({ title: c.whatTitle, text: c.whatText, id: "what-title" })}
-          <div class="grid grid--2">
-            ${c.features.map(([title, text], i) => html`<div class="feature reveal reveal--d${(i % 2) + 1}"><h3>${title}</h3><p>${text}</p></div>`)}
+          ${sectionHead({ eyebrow: t({ fr: "Fonctionnalités", en: "Features" }, lang), title: c.whatTitle, text: c.whatText, layout: "split", id: "what-title" })}
+          <div class="grid grid--4">
+            ${c.features.map(
+              ([title, text], i) => html`<div class="card card--feature reveal reveal--d${i + 1}">
+                <div class="icon-tile">${icon(FEATURE_ICONS[i])}</div>
+                <h3>${title}</h3>
+                <p>${text}</p>
+              </div>`
+            )}
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="start-title">
-        <div class="wrap wrap--narrow">
-          ${sectionHead({ title: c.startTitle, text: c.startText, id: "start-title" })}
-          <ol class="steps">
+      <section class="section section--band" aria-labelledby="start-title">
+        <div class="wrap split">
+          <div>
+            ${sectionHead({ eyebrow: t({ fr: "Démarrage", en: "Getting started" }, lang), title: c.startTitle, text: c.startText, id: "start-title" })}
+          </div>
+          <ol class="steps reveal">
             ${c.steps.map((s) => html`<li>${s}</li>`)}
           </ol>
         </div>
       </section>
 
       <section class="section" aria-labelledby="alt-title">
-        <div class="wrap wrap--narrow">
-          <h2 id="alt-title">${c.altTitle}</h2>
-          <div class="prose">
-            <p>${c.altText}</p>
-            <p class="disclaimer">${c.disclaimer}</p>
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow">${t({ fr: "Alternative", en: "Alternative" }, lang)}</p>
+            <h2 id="alt-title">${c.altTitle}</h2>
+            <div class="prose">
+              <p>${c.altText}</p>
+            </div>
+            ${callout(html`<p>${c.disclaimer}</p>`, { variant: "legal", iconName: "scale" })}
+          </div>
+          <div class="reveal reveal--d1">
+            <h2 id="faq-title" class="h3">${c.faqTitle}</h2>
+            <div class="faq">
+              ${c.faq.map(([q, a]) => html`<details class="faq__item"><summary>${q}</summary><p>${a}</p></details>`)}
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="faq-title">
-        <div class="wrap wrap--narrow">
-          <h2 id="faq-title">${c.faqTitle}</h2>
-          <div class="faq">
-            ${c.faq.map(([q, a]) => html`<details class="faq__item"><summary>${q}</summary><p>${a}</p></details>`)}
+      <section class="section section--tight" aria-labelledby="close-title">
+        <div class="wrap">
+          <div class="card card--accent close-card reveal">
+            <div>
+              <h2 id="close-title" class="h3">${c.closeTitle}</h2>
+              <p class="lead">${c.closeText}</p>
+              <p>${c.closeProse}</p>
+            </div>
+            ${callout(html`<p><strong>${c.help}</strong> ${c.helpText}</p>`, { iconName: "lifebuoy" })}
           </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="close-title">
-        <div class="wrap wrap--narrow">
-          <h2 id="close-title">${c.closeTitle}</h2>
-          <p class="lead">${c.closeText}</p>
-          <p class="prose">${c.closeProse}</p>
-          <div class="callout"><strong>${c.help}</strong> ${c.helpText}</div>
         </div>
       </section>
     </div>
 
     <section class="section" aria-labelledby="others-title">
       <div class="wrap">
-        ${sectionHead({ title: t({ fr: "Découvrir aussi", en: "Discover also" }, lang), id: "others-title" })}
-        <div class="grid grid--3">${products.filter((o) => o.id !== "squadmaster").map((o, i) => productCard(o, lang, { delay: (i % 3) + 1 }))}</div>
+        ${sectionHead({ eyebrow: t({ fr: "Catalogue", en: "Catalogue" }, lang), title: t({ fr: "Découvrir aussi", en: "Discover also" }, lang), id: "others-title" })}
+        <div class="grid grid--3">${products.filter((o) => o.id !== "squadmaster").map((o, i) => productCard(o, lang, { delay: i + 1 }))}</div>
       </div>
     </section>
   `;
@@ -343,7 +359,7 @@ export function page(lang) {
         : {
             ...JSONLD_FR,
             description:
-              "SquadMaster is an open-source Dofus Unity organizer for Windows, built for multi-account play: window management, global hotkeys, characters, teams and group invitations.",
+              "SquadMaster is a free Dofus Unity organizer for Windows, built for multi-account play: window management, global hotkeys, characters, teams and group invitations.",
             url: "https://appsgard.com/en/squadmaster",
             inLanguage: "en",
           },

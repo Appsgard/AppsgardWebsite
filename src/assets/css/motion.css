@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Mouvement — discret, lié à la marque, désactivé si l'utilisateur le demande
+   - .reveal          : apparition au défilement (fondu + léger glissement)
+   - .reveal--d1..d4  : décalage en cascade
+   - .circuit--draw   : traces de circuit qui se dessinent
+   - .beam            : faisceau de forge qui « respire »
+   - .sanctum         : emblème qui s'illumine
+   Le site reste entièrement lisible sans JavaScript et sans animation.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal--d1 {
+    --delay: 90ms;
+  }
+
+  .reveal--d2 {
+    --delay: 180ms;
+  }
+
+  .reveal--d3 {
+    --delay: 270ms;
+  }
+
+  .reveal--d4 {
+    --delay: 360ms;
+  }
+
+  /* Traces de circuit : dessin progressif au chargement */
+  .js .circuit--draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.6s var(--ease-in-out) 0.25s forwards;
+  }
+
+  .js .circuit--draw circle {
+    opacity: 0;
+    animation: fade-in 0.6s var(--ease) 1.6s forwards;
+  }
+
+  /* Faisceau de forge : pulsation lente */
+  .beam {
+    animation: beam 7s var(--ease-in-out) infinite;
+  }
+
+  /* Emblème : éclat initial puis lueur respirante */
+  .sanctum .arch img {
+    animation: kindle 1.8s var(--ease) 0.2s both, breathe 8s var(--ease-in-out) 2s infinite;
+  }
+
+  .hero .glow {
+    animation: drift 18s var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes beam {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes kindle {
+  from {
+    filter: drop-shadow(0 0 0 rgba(227, 181, 75, 0)) brightness(0.55);
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 28px rgba(227, 181, 75, 0.35)) brightness(1);
+    transform: none;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 22px rgba(227, 181, 75, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 38px rgba(227, 181, 75, 0.5));
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-4rem, 3rem, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

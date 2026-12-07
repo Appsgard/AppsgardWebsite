@@ -37,8 +37,8 @@ export const ui = {
   newTab: { fr: "(nouvel onglet)", en: "(opens in a new tab)" },
   rights: { fr: "Tous droits réservés.", en: "All rights reserved." },
   footerAbout: {
-    fr: "Éditeur français de logiciels, d'applications et de plateformes numériques.",
-    en: "French publisher of software, applications and digital platforms.",
+    fr: "Éditeur français de logiciels. Nous concevons, publions et maintenons nos propres produits : LeBanc, LeParvis, SquadMaster, et Lorkan en R&D.",
+    en: "French software publisher. We design, release and maintain our own products: LeBanc, LeParvis, SquadMaster, and Lorkan in R&D.",
   },
   noTracking: {
     fr: "Ce site n'utilise ni cookie ni traceur publicitaire.",

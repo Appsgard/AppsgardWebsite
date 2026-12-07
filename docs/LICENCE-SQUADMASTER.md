@@ -1,6 +1,8 @@
 # SquadMaster — étude de licence
 
 > Étude seulement : **aucune licence n'a été ajoutée**, ni au dépôt `Leidvor/SquadMaster` ni au site. Ce n'est pas un avis juridique.
+>
+> **Décision du 7/12/2026 :** le site ne présente plus SquadMaster comme « open source » (remplacé par « gratuit », mots-clés de référencement inchangés) tant que la licence et la question des portraits Ankama ne sont pas réglées. `npm run check` interdit désormais l'expression sur tout le site et documente les 4 substitutions appliquées au texte historique (`LICENCE_SUBSTITUTIONS` dans `scripts/check.mjs`). Le README du dépôt GitHub `Leidvor/SquadMaster` emploie encore le terme : à corriger de votre côté si vous le souhaitez.
 
 ## État constaté (dépôt public, commit `93a78e1` du 30/05/2026, release `v2.0.0`)
 

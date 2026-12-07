@@ -1,11 +1,11 @@
 import { html } from "../lib/html.mjs";
 import { t, ui } from "../lib/i18n.mjs";
-import { asset } from "../lib/assets.mjs";
 import { site } from "../data/site.mjs";
 import { href, routes } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumbLd } from "../components/layout.mjs";
-import { pageHero, sectionHead, featureGrid, notice, cta } from "../components/blocks.mjs";
+import { pageHero, sectionHead, featureGrid, callout, cta } from "../components/blocks.mjs";
+import { sanctum } from "../components/visuals.mjs";
 
 const c = {
   title: { fr: "À propos d'Appsgard — éditeur de produits numériques", en: "About Appsgard — digital product publisher" },
@@ -14,16 +14,16 @@ const c = {
     en: "Appsgard is an independent French publisher of software, applications and digital platforms. Discover our story, our approach and our commitments.",
   },
   eyebrow: { fr: "L'entreprise", en: "The company" },
-  h1: { fr: "Un éditeur indépendant, une vision de long terme", en: "An independent publisher with a long-term view" },
+  h1: { fr: "Un éditeur indépendant qui répond de ses produits", en: "An independent publisher that stands behind its products" },
   lead: {
-    fr: "Appsgard conçoit, développe et édite ses propres produits numériques. Nous ne faisons pas de prestation à la demande : nous construisons des outils que nous maintenons dans la durée, au service de ceux qui les utilisent.",
-    en: "Appsgard designs, builds and publishes its own digital products. We do not do contract work: we build tools that we maintain over time, for the people who use them.",
+    fr: "Pas de prestation à la demande : Appsgard construit ses propres logiciels, les publie sous son nom et les maintient aussi longtemps qu'ils sont utilisés.",
+    en: "No contract work: Appsgard builds its own software, releases it under its own name and maintains it for as long as people use it.",
   },
   storyTitle: { fr: "Notre histoire", en: "Our story" },
   story: [
     {
-      fr: "Appsgard est née d'une conviction : un bon logiciel se reconnaît à la confiance qu'il inspire, jour après jour. Le projet a commencé par des outils concrets, comme SquadMaster, une application Windows open source utilisée par une communauté de joueurs.",
-      en: "Appsgard was born from a conviction: good software is recognised by the trust it earns, day after day. The project started with practical tools such as SquadMaster, an open-source Windows app used by a community of players.",
+      fr: "Appsgard est née d'une conviction : un bon logiciel se reconnaît à la confiance qu'il inspire, jour après jour. Le projet a commencé par des outils concrets, comme SquadMaster, une application Windows gratuite adoptée par une communauté de joueurs.",
+      en: "Appsgard was born from a conviction: good software is recognised by the trust it earns, day after day. The project started with practical tools such as SquadMaster, a free Windows app adopted by a community of players.",
     },
     {
       fr: "Aujourd'hui, Appsgard se consacre à des produits plus ambitieux : LeBanc pour le sport amateur, LeParvis pour les collectivités et Lorkan, un projet interne de recherche et développement sur l'orchestration intelligente, non commercialisé à ce jour.",
@@ -37,34 +37,24 @@ const c = {
   approachTitle: { fr: "Notre manière de travailler", en: "How we work" },
   approach: [
     {
-      icon: "hammer",
-      title: { fr: "Des produits, pas des projets", en: "Products, not projects" },
-      text: { fr: "Nous éditons nos propres logiciels et les faisons évoluer avec leurs utilisateurs.", en: "We publish our own software and improve it together with its users." },
-    },
-    {
-      icon: "lock",
-      title: { fr: "Données protégées", en: "Protected data" },
-      text: { fr: "Collecte limitée au nécessaire, transparence et respect du RGPD dès la conception.", en: "Only necessary data, transparency and GDPR compliance by design." },
-    },
-    {
-      icon: "accessibility",
-      title: { fr: "Accessibles à tous", en: "Accessible to all" },
-      text: { fr: "Des interfaces lisibles, utilisables au clavier et sur tous les écrans.", en: "Readable interfaces that work with a keyboard and on every screen." },
+      icon: "compass",
+      title: { fr: "Un besoin réel d'abord", en: "A real need first" },
+      text: { fr: "Chaque produit part d'une situation vécue : un club qui s'organise par messages épars, une mairie qui peine à informer.", en: "Every product starts from a real situation: a club organising itself through scattered messages, a town hall struggling to inform." },
     },
     {
       icon: "leaf",
-      title: { fr: "Sobriété numérique", en: "Digital sobriety" },
-      text: { fr: "Des sites et applications légers, sans traceurs inutiles.", en: "Lightweight websites and apps, with no unnecessary trackers." },
+      title: { fr: "Sobriété", en: "Restraint" },
+      text: { fr: "Des pages légères, aucun traceur publicitaire, et seulement les données nécessaires au service rendu.", en: "Lightweight pages, no advertising trackers, and only the data the service actually needs." },
     },
     {
-      icon: "shield",
-      title: { fr: "Fiabilité", en: "Reliability" },
-      text: { fr: "Tests, sécurité et maintenance font partie du produit, pas d'une option.", en: "Testing, security and maintenance are part of the product, not an option." },
+      icon: "eye",
+      title: { fr: "Statuts honnêtes", en: "Honest statuses" },
+      text: { fr: "Bêta, en développement, R&D : nous affichons le vrai niveau de maturité, jamais une promesse.", en: "Beta, in development, R&D: we show the real level of maturity, never a promise." },
     },
     {
-      icon: "sparkle",
-      title: { fr: "Exigence du détail", en: "Attention to detail" },
-      text: { fr: "Une expérience soignée, des animations utiles et une identité propre à chaque produit.", en: "A polished experience, meaningful motion and a distinct identity for each product." },
+      icon: "lifebuoy",
+      title: { fr: "Suivi dans la durée", en: "Long-term care" },
+      text: { fr: "Corrections, mises à jour de sécurité et assistance continuent après la publication.", en: "Fixes, security updates and support continue after release." },
     },
   ],
   statusTitle: { fr: "Situation administrative", en: "Legal status" },
@@ -85,42 +75,38 @@ export function page(lang) {
     ${pageHero({ lang, eyebrow: t(c.eyebrow, lang), title: t(c.h1, lang), lead: t(c.lead, lang), crumbs })}
 
     <section class="section" aria-labelledby="story-title">
-      <div class="wrap">
-        <div class="grid grid--2">
-          <div class="prose reveal">
-            <h2 id="story-title">${t(c.storyTitle, lang)}</h2>
-            ${c.story.map((p) => html`<p>${t(p, lang)}</p>`)}
-          </div>
-          <figure class="screenshot reveal reveal--d1">
-            <picture>
-              <source type="image/webp" srcset="${asset("img/banner-768.webp")} 768w, ${asset("img/banner-1536.webp")} 1536w" sizes="(min-width: 720px) 50vw, 100vw" />
-              <img src="${asset("img/banner-768.webp")}" width="768" height="512" alt="${t({ fr: "Illustration Appsgard : une arche nordique dorée et un téléphone, avec la devise « Forging the future of apps »", en: "Appsgard illustration: a golden Norse arch and a phone, with the motto “Forging the future of apps”" }, lang)}" loading="lazy" decoding="async" />
-            </picture>
-          </figure>
+      <div class="wrap split split--even">
+        <div class="prose reveal">
+          <p class="eyebrow">${t({ fr: "Origines", en: "Origins" }, lang)}</p>
+          <h2 id="story-title">${t(c.storyTitle, lang)}</h2>
+          ${c.story.map((p) => html`<p>${t(p, lang)}</p>`)}
         </div>
+        <div class="reveal reveal--d1">${sanctum(lang)}</div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="approach-title">
+    <section class="section section--band" aria-labelledby="approach-title">
       <div class="wrap">
-        ${sectionHead({ eyebrow: t({ fr: "Nos valeurs", en: "Our values" }, lang), title: t(c.approachTitle, lang), id: "approach-title" })}
-        ${featureGrid(c.approach, lang, { columns: 3 })}
+        ${sectionHead({ eyebrow: t({ fr: "Principes", en: "Principles" }, lang), title: t(c.approachTitle, lang), layout: "split", text: t({ fr: "Quatre règles simples guident chaque décision, du choix d'une fonctionnalité à la manière de l'annoncer.", en: "Four simple rules guide every decision, from choosing a feature to the way we announce it." }, lang), id: "approach-title" })}
+        ${featureGrid(c.approach, lang, { columns: 4, variant: "quiet" })}
       </div>
     </section>
 
     <section class="section" aria-labelledby="status-title">
       <div class="wrap wrap--narrow">
+        <p class="eyebrow">${t({ fr: "Cadre juridique", en: "Legal framework" }, lang)}</p>
         <h2 id="status-title">${t(c.statusTitle, lang)}</h2>
-        ${notice(html`<p>${t(registered ? c.statusRegistered : c.statusPending, lang)}</p>
-          <p><a href="${href("legal", lang)}">${t(ui.legal, lang)}</a></p>`, { iconName: "scale" })}
+        ${callout(html`<p>${t(registered ? c.statusRegistered : c.statusPending, lang)}</p>
+          <p><a href="${href("legal", lang)}">${t(ui.legal, lang)}</a></p>`, { variant: "legal", iconName: "scale" })}
       </div>
     </section>
 
     ${cta({
+      eyebrow: t({ fr: "Échanger", en: "Get in touch" }, lang),
       title: t({ fr: "Envie d'échanger avec nous ?", en: "Would you like to talk to us?" }, lang),
-      text: t({ fr: "Partenariats, presse, collectivités ou clubs : nous lisons chaque message.", en: "Partnerships, press, local authorities or clubs: we read every message." }, lang),
+      text: t({ fr: "Partenariats, presse, collectivités ou clubs : chaque message est lu par une personne.", en: "Partnerships, press, local authorities or clubs: every message is read by a person." }, lang),
       actions: html`<a class="btn btn--primary" href="${href("contact", lang)}">${icon("mail")} ${t(ui.contact, lang)}</a>
-        <a class="btn btn--ghost" href="${href("products", lang)}">${t(ui.products, lang)}</a>`,
+        <a class="btn btn--secondary" href="${href("products", lang)}">${t(ui.products, lang)}</a>`,
     })}
   `;
   return {

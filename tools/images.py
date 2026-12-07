@@ -118,7 +118,22 @@ if __name__ == "__main__":
     favicons(sq)
     banner()
     lebanc()
+    lebanc_captures()
     lebanc_icon()
     squadmaster()
     for p in sorted(list(IMG.iterdir()) + list(PUB.glob("*.png")) + list(PUB.glob("*.ico"))):
         print(f"{p.relative_to(ROOT)}  {p.stat().st_size // 1024} KB")
+
+
+def lebanc_captures():
+    """Captures réelles du site public lebanc.app (thème clair, FR), réalisées le 7/12/2026."""
+    specs = {
+        "lebanc-capture-accueil": (1440, 960, 640),
+        "lebanc-capture-fonctionnalites": (1440, 960),
+        "lebanc-capture-mobile": (560, 375),
+    }
+    for name, widths in specs.items():
+        im = Image.open(SRC / f"{name}.png").convert("RGB")
+        for w in widths:
+            h = round(im.height * w / im.width)
+            save_webp(im.resize((w, h), Image.LANCZOS), IMG / f"{name}-{w}.webp", 84)

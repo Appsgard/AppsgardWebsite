@@ -6,6 +6,13 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SEO_FR, JSONLD_FR } from "../src/pages/squadmaster.mjs";
 
+const LICENCE_SUBSTITUTIONS = [
+  ["Dofus Unity open source pour", "Dofus Unity gratuit pour"],
+  ["récente, open source et pensée", "récente, gratuite et pensée"],
+  ["récente et open source, sans lien", "récente et gratuite, sans lien"],
+  ["SquadMaster est open source et gratuit.", "SquadMaster est gratuit."],
+];
+
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(ROOT, "dist");
 const errors = [];
@@ -75,6 +82,7 @@ const FORBIDDEN = [
   [/(télécharger|disponible) sur (l['’]App Store|Google Play)|download on the app store|get it on google play/i, "disponibilité sur les stores affichée"],
   [/lorem ipsum|TODO|FIXME|\[À COMPLÉTER\]/i, "texte provisoire"],
   [/fonts\.googleapis|fonts\.gstatic|google-analytics|googletagmanager/i, "dépendance ou traceur tiers"],
+  [/open[\s-]source/i, "« open source » affiché (licence SquadMaster non clarifiée)"],
   [/leparvis\.app/i, "lien vers un site tiers homonyme (LeParvis)"],
   [/(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b|tel:/i, "numéro de téléphone publié (validation explicite requise)"],
   [/\b\d{5}\s+(?!San Francisco|Paris Cedex)[A-Z][a-zé-]+|\b(?!3 place de Fontenoy)\d{1,4}(?:\s?(?:bis|ter))?,?\s+(?:rue|avenue|boulevard|allée|chemin|impasse|place)\b/i, "adresse postale publiée (validation explicite requise)"],
@@ -189,7 +197,15 @@ async function main() {
     if (!ld.some((o) => JSON.stringify(o) === JSON.stringify(JSONLD_FR))) err("squadmaster.html", "données structurées SoftwareApplication modifiées");
 
     // Comparaison avec la page historique : identité des métadonnées et présence de tous les textes.
-    const legacy = await readFile(join(ROOT, "tests/fixtures/squadmaster-legacy.html"), "utf8");
+    // Seul écart volontaire avec la page historique : SquadMaster n'est plus présenté comme
+    // « open source » tant que sa licence et les ressources tierces ne sont pas clarifiées
+    // (décision du 7/12/2026, voir docs/LICENCE-SQUADMASTER.md). Les mots-clés de référencement
+    // (organizer Dofus Unity, Dofus Organizer, nAiO, multicompte…) sont inchangés.
+    let legacy = await readFile(join(ROOT, "tests/fixtures/squadmaster-legacy.html"), "utf8");
+    for (const [from, to] of LICENCE_SUBSTITUTIONS) {
+      if (!legacy.includes(from)) err("tests/fixtures", `substitution introuvable : ${from}`);
+      legacy = legacy.split(from).join(to);
+    }
     const legacyLd = JSON.parse(legacy.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     if (JSON.stringify(legacyLd) !== JSON.stringify(JSONLD_FR)) err("squadmaster.html", "JSON-LD différent de la version historique");
     for (const [attr, name] of [["name", "description"], ["property", "og:description"], ["property", "og:title"], ["name", "twitter:description"]]) {

@@ -65,6 +65,7 @@ La carte d'accueil, la page Produits, la page produit, le pied de page, l'assist
 ## Documentation
 
 - [Audit de l'existant](docs/AUDIT.md)
+- [Design system](docs/DESIGN-SYSTEM.md)
 - [Recette](docs/RECETTE.md)
 - [Prévisualisation et déploiement](docs/DEPLOIEMENT.md)
 - [Éléments juridiques à compléter](docs/JURIDIQUE-A-COMPLETER.md)

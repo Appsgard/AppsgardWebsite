@@ -66,7 +66,7 @@ async function buildAssets() {
     await fingerprint(file, logical);
   }
   // CSS : concaténation ordonnée, réécriture des URL vers les fichiers fingerprintés, minification.
-  const parts = ["tokens.css", "base.css", "components.css"];
+  const parts = ["tokens.css", "base.css", "components.css", "sections.css", "motion.css"];
   let css = "";
   for (const p of parts) css += (await readFile(join(assetsDir, "css", p), "utf8")) + "\n";
   css = css.replace(/url\("\/assets\/([^"]+)"\)/g, (_, logical) => `url("${asset(logical)}")`);

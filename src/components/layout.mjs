@@ -71,9 +71,9 @@ function header(page) {
   ];
   return html`<header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="${href("home", lang)}" aria-label="${site.name} — ${t(ui.home, lang)}">
-          <img src="${asset("img/emblem-128.webp")}" width="36" height="36" alt="" />
-          <span>${site.name}</span>
+        <a class="brand" href="${href("home", lang)}">
+          <img src="${asset("img/emblem-128.webp")}" width="44" height="44" alt="" />
+          <span class="brand__text"><span class="brand__name">${site.name}<span class="visually-hidden"> — ${t(ui.home, lang)}</span></span><span class="brand__tag" lang="en" aria-hidden="true">${site.slogan}</span></span>
         </a>
         <nav class="nav" aria-label="${t(ui.mainNav, lang)}">
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel"
@@ -106,12 +106,12 @@ function footer(page) {
   return html`<footer class="site-footer">
       <div class="wrap">
         <div class="site-footer__grid">
-          <div>
+          <div class="site-footer__about">
             <a class="brand" href="${href("home", lang)}">
-              <img src="${asset("img/emblem-128.webp")}" width="36" height="36" alt="" loading="lazy" />
-              <span>${site.name}</span>
+              <img src="${asset("img/emblem-128.webp")}" width="44" height="44" alt="" loading="lazy" />
+              <span class="brand__text"><span class="brand__name">${site.name}<span class="visually-hidden"> — ${t(ui.home, lang)}</span></span></span>
             </a>
-            <p class="small muted">${t(ui.footerAbout, lang)}</p>
+            <p>${t(ui.footerAbout, lang)}</p>
             <p class="site-footer__slogan" lang="en">${site.slogan}</p>
           </div>
           <div>

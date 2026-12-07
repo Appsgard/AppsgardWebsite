@@ -1,5 +1,18 @@
 # Recette — 7 décembre 2026
 
+## Itération 2 (refonte visuelle « Forge numérique »)
+
+| Contrôle | Résultat |
+|---|---|
+| `npm test` (build + invariants SEO, liens, contenus interdits dont « open source ») | ✓ 23 pages, 0 erreur ; SquadMaster 44/44 fragments historiques |
+| axe-core WCAG 2.2 AA (`qa/a11y.cjs`, 17 pages × 2 formats) | ✓ 0 violation |
+| WCAG 2.2 spécifiques (`qa/wcag22.cjs` : 2.4.11, 2.5.8, 3.2.6, 1.4.10) | ✓ 14 pages × 3 formats |
+| Captures 390 / 820 / 1440 px (`qa/screenshots.cjs`) | ✓ aucune erreur console, aucun débordement horizontal |
+| Lighthouse mobile (local) | perf 93–98, accessibilité, bonnes pratiques et SEO 100, CLS 0 |
+
+Écart volontaire sur SquadMaster : « open source » est remplacé par « gratuit » (voir `docs/LICENCE-SQUADMASTER.md`).
+
+
 ## Contrôles automatiques (`npm test`)
 
 `scripts/check.mjs` sur les 23 pages générées : **0 erreur, 0 avertissement**.

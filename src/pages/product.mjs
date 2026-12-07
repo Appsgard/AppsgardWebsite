@@ -6,48 +6,77 @@ import { products } from "../data/products.mjs";
 import { href } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumb, breadcrumbLd } from "../components/layout.mjs";
-import { productVisual } from "../components/marks.mjs";
-import { deviceMockup } from "../components/device.mjs";
-import { sectionHead, statusBadge, featureGrid, notice, productCard, extLink, mailto } from "../components/blocks.mjs";
+import { productMark } from "../components/marks.mjs";
+import { decor, lebancDuo, lebancFeaturesShot, civicArt, orchestrationArt } from "../components/visuals.mjs";
+import { sectionHead, statusBadge, badge, featureGrid, callout, productCard, extLink, mailto, cta } from "../components/blocks.mjs";
 
 const L = {
   audience: { fr: "Pour qui ?", en: "Who is it for?" },
   availability: { fr: "Disponibilité", en: "Availability" },
   availabilityTitle: { fr: "Où utiliser LeBanc aujourd'hui", en: "Where to use LeBanc today" },
   resources: { fr: "Ressources", en: "Resources" },
-  publisher: { fr: "Édité par Appsgard", en: "Published by Appsgard" },
   others: { fr: "Découvrir aussi", en: "Discover also" },
   contactUs: { fr: "Nous écrire", en: "Write to us" },
   status: { fr: "Statut", en: "Status" },
+  features: { fr: "Fonctionnalités", en: "Features" },
+  goals: { fr: "Objectifs", en: "Goals" },
+  catalog: { fr: "Catalogue", en: "Catalogue" },
+  beta: { fr: "Bêta", en: "Beta" },
+  preparing: { fr: "En préparation", en: "In preparation" },
+  realShots: { fr: "Captures réelles du site public lebanc.app.", en: "Real screenshots of the public lebanc.app website." },
+  leparvisArt: {
+    fr: "Illustration d'ambiance Appsgard. L'identité visuelle officielle de LeParvis sera intégrée dès réception de ses fichiers.",
+    en: "Appsgard mood illustration. LeParvis's official visual identity will be added once its files are received.",
+  },
 };
+
+function visual(p, lang) {
+  switch (p.id) {
+    case "lebanc":
+      return html`<figure class="stack">
+        ${lebancDuo(lang, { eager: true })}
+        <figcaption class="figure-caption figure-caption--bare">${t(L.realShots, lang)}</figcaption>
+      </figure>`;
+    case "leparvis":
+      return html`<figure class="stack">
+        <div class="arch arch--art arch--hero">${civicArt()}</div>
+        <figcaption class="figure-caption figure-caption--bare figure-caption--center">${t(L.leparvisArt, lang)}</figcaption>
+      </figure>`;
+    case "lorkan":
+      return html`<div class="arch arch--art arch--hero">${orchestrationArt()}</div>`;
+    default:
+      return "";
+  }
+}
 
 function hero(p, lang) {
   const crumbs = [
     { label: t(ui.products, lang), href: href("products", lang) },
     { label: p.name, href: p.routes[lang] },
   ];
-  const visual = p.id === "lebanc" ? html`<div class="product-hero__visual spotlight-device">${deviceMockup(lang)}</div>` : html`<div class="product-hero__visual">${productVisual(p)}</div>`;
   const actions = [];
   if (p.site) {
-    actions.push(extLink(p.site.url, html`${t(ui.visitSite, lang)} ${p.site.label} ${icon("external")}`, lang, { className: "btn btn--product" }));
+    actions.push(extLink(p.site.url, html`${t(ui.visitSite, lang)} ${p.site.label} ${icon("external")}`, lang, { className: "btn btn--product btn--lg" }));
   }
   if (p.cta) {
-    actions.push(html`<a class="btn ${p.site ? "btn--product-ghost" : "btn--product"}" href="${mailto(site.emails.contact, t(p.cta.subject, lang))}">${icon("mail")} ${t(L.contactUs, lang)}</a>`);
+    actions.push(html`<a class="btn ${p.site ? "btn--product-outline" : "btn--product"} btn--lg" href="${mailto(site.emails.contact, t(p.cta.subject, lang))}">${icon("mail")} ${t(L.contactUs, lang)}</a>`);
   }
+  const balanced = p.id !== "lebanc";
   return {
     crumbs,
-    markup: html`<header class="product-hero${p.light ? " on-light" : ""}" data-theme="${p.theme}">
+    markup: html`<header class="product-hero" data-theme="${p.theme}">
+      ${decor({ circuits: ["a"] })}
       <div class="wrap">
         ${breadcrumb(lang, crumbs)}
-        <div class="product-hero__grid">
+        <div class="product-hero__grid${balanced ? " product-hero__grid--balanced" : ""}">
           <div>
-            <p>${statusBadge(p.status, lang)}</p>
-            <h1>${p.name}</h1>
+            <div class="mark-row">${productMark(p, 64)}${statusBadge(p.status, lang)}</div>
+            <h1 class="display">${p.name}</h1>
             <p class="product-hero__tagline">${t(p.tagline, lang)}</p>
             <p class="lead">${t(p.intro, lang)}</p>
             ${actions.length ? html`<div class="btn-row">${actions}</div>` : ""}
           </div>
-          ${visual}
+          <div class="product-hero__visual reveal reveal--d1">${visual(p, lang)}</div>
         </div>
       </div>
     </header>`,
@@ -57,76 +86,87 @@ function hero(p, lang) {
 export function page(p, lang) {
   const { crumbs, markup } = hero(p, lang);
   const others = products.filter((o) => o.id !== p.id);
+  const featureCols = p.features.length === 4 ? 4 : 3;
 
   const content = html`
     ${markup}
 
-    ${p.notice
-      ? html`<section class="section section--tight">
-          <div class="wrap wrap--narrow">${notice(html`<p><strong>${t(L.status, lang)} : ${t(p.status.label, lang)}.</strong> ${t(p.notice, lang)}</p>`)}</div>
-        </section>`
-      : ""}
+    <div data-theme="${p.theme}">
+      ${p.notice
+        ? html`<section class="section section--tight">
+            <div class="wrap">${callout(html`<p><strong>${t(L.status, lang)} : ${t(p.status.label, lang)}.</strong> ${t(p.notice, lang)}</p>`, { variant: p.status.kind === "research" ? "legal" : "info" })}</div>
+          </section>`
+        : ""}
 
-    ${p.audiences
-      ? html`<section class="section" data-theme="${p.theme}" aria-labelledby="audience-title">
-          <div class="wrap">
-            ${sectionHead({ eyebrow: t(L.audience, lang), title: t(p.audiencesTitle, lang), id: "audience-title" })}
-            ${featureGrid(p.audiences, lang, { columns: 4 })}
-          </div>
-        </section>`
-      : ""}
-
-    <section class="section" data-theme="${p.theme}" aria-labelledby="features-title">
-      <div class="wrap">
-        ${sectionHead({ title: t(p.featuresTitle, lang), text: p.featuresNote ? t(p.featuresNote, lang) : null, id: "features-title" })}
-        ${featureGrid(p.features, lang, { columns: p.features.length === 4 ? 2 : 3 })}
-      </div>
-    </section>
-
-    ${p.availability
-      ? html`<section class="section" data-theme="${p.theme}" aria-labelledby="availability-title">
-          <div class="wrap">
-            ${sectionHead({ eyebrow: t(L.availability, lang), title: t(L.availabilityTitle, lang), id: "availability-title" })}
-            <div class="grid grid--2">
-              ${p.availability.map(
-                (a) => html`<div class="card reveal">
-                  <p>${statusBadge({ kind: a.kind, label: { fr: a.kind === "beta" ? "Bêta" : "En préparation", en: a.kind === "beta" ? "Beta" : "In preparation" } }, lang)}</p>
-                  <h3>${t(a.title, lang)}</h3>
-                  <p>${t(a.text, lang)}</p>
-                </div>`
-              )}
+      ${p.audiences
+        ? html`<section class="section" aria-labelledby="audience-title">
+            <div class="wrap">
+              ${sectionHead({ eyebrow: t(L.audience, lang), title: t(p.audiencesTitle, lang), id: "audience-title" })}
+              ${featureGrid(p.audiences, lang, { columns: 4, variant: "quiet" })}
             </div>
-          </div>
-        </section>`
-      : ""}
+          </section>`
+        : ""}
 
-    ${p.links
-      ? html`<section class="section" aria-labelledby="resources-title">
-          <div class="wrap">
-            ${sectionHead({ eyebrow: t(L.publisher, lang), title: t(L.resources, lang), id: "resources-title" })}
-            <ul class="grid grid--4 checklist-links">
-              ${p.links.map((l) => html`<li class="card">${extLink(l.url, html`${t(l.label, lang)} ${icon("external")}`, lang, { className: "link-arrow" })}</li>`)}
-            </ul>
-          </div>
-        </section>`
-      : ""}
+      <section class="section${p.audiences ? " section--band" : ""}" aria-labelledby="features-title">
+        <div class="wrap">
+          ${sectionHead({
+            eyebrow: t(p.id === "lebanc" ? L.features : L.goals, lang),
+            title: t(p.featuresTitle, lang),
+            text: p.featuresNote ? t(p.featuresNote, lang) : null,
+            layout: "split",
+            id: "features-title",
+          })}
+          ${p.id === "lebanc"
+            ? html`<div class="split split--even showcase">
+                ${featureGrid(p.features, lang, { columns: 2, variant: "quiet" })}
+                <figure class="reveal reveal--d1">
+                  ${lebancFeaturesShot(lang)}
+                  <figcaption class="figure-caption figure-caption--bare">${t(L.realShots, lang)}</figcaption>
+                </figure>
+              </div>`
+            : featureGrid(p.features, lang, { columns: featureCols })}
+        </div>
+      </section>
+
+      ${p.availability
+        ? html`<section class="section" aria-labelledby="availability-title">
+            <div class="wrap">
+              ${sectionHead({ eyebrow: t(L.availability, lang), title: t(L.availabilityTitle, lang), id: "availability-title" })}
+              <div class="grid grid--2">
+                ${p.availability.map(
+                  (a, i) => html`<div class="card reveal reveal--d${i + 1}">
+                    <div class="card__top">${badge(a.kind, t(a.kind === "beta" ? L.beta : L.preparing, lang))}</div>
+                    <h3>${t(a.title, lang)}</h3>
+                    <p>${t(a.text, lang)}</p>
+                  </div>`
+                )}
+              </div>
+              ${p.links
+                ? html`<div class="resources reveal">
+                    <h3 class="h4" id="resources-title">${t(L.resources, lang)} ${p.name}</h3>
+                    <ul class="link-list">
+                      ${p.links.map((l) => html`<li>${extLink(l.url, html`${icon("external")} ${t(l.label, lang)}`, lang)}</li>`)}
+                    </ul>
+                  </div>`
+                : ""}
+            </div>
+          </section>`
+        : ""}
+    </div>
 
     ${p.cta
-      ? html`<section class="section">
-          <div class="wrap">
-            <div class="cta reveal">
-              <h2>${t(p.cta.title, lang)}</h2>
-              <p>${t(p.cta.text, lang)}</p>
-              <div class="btn-row"><a class="btn btn--primary" href="${mailto(site.emails.contact, t(p.cta.subject, lang))}">${icon("mail")} ${site.emails.contact}</a></div>
-            </div>
-          </div>
-        </section>`
+      ? cta({
+          eyebrow: p.name,
+          title: t(p.cta.title, lang),
+          text: t(p.cta.text, lang),
+          actions: html`<a class="btn btn--primary" href="${mailto(site.emails.contact, t(p.cta.subject, lang))}">${icon("mail")} ${site.emails.contact}</a>`,
+        })
       : ""}
 
-    <section class="section" aria-labelledby="others-title">
+    <section class="section${p.cta ? "" : " section--band"}" aria-labelledby="others-title">
       <div class="wrap">
-        ${sectionHead({ title: t(L.others, lang), id: "others-title" })}
-        <div class="grid grid--3">${others.map((o, i) => productCard(o, lang, { delay: (i % 3) + 1 }))}</div>
+        ${sectionHead({ eyebrow: t(L.catalog, lang), title: t(L.others, lang), id: "others-title" })}
+        <div class="grid grid--3">${others.map((o, i) => productCard(o, lang, { delay: i + 1 }))}</div>
       </div>
     </section>
   `;

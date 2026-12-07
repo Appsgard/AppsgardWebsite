@@ -5,7 +5,9 @@ import { products } from "../data/products.mjs";
 import { href, routes } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumbLd } from "../components/layout.mjs";
-import { pageHero, productCard, cta, sectionHead, notice } from "../components/blocks.mjs";
+import { pageHero, cta, sectionHead, statusBadge, badge } from "../components/blocks.mjs";
+import { productMark } from "../components/marks.mjs";
+import { productMedia } from "../components/visuals.mjs";
 
 const c = {
   title: { fr: "Produits — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard", en: "Products — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard" },
@@ -13,11 +15,11 @@ const c = {
     fr: "Les produits édités par Appsgard : LeBanc pour les clubs sportifs, LeParvis pour les collectivités, Lorkan (R&D interne) et SquadMaster.",
     en: "Products published by Appsgard: LeBanc for sports clubs, LeParvis for local authorities, Lorkan (internal R&D) and SquadMaster.",
   },
-  eyebrow: { fr: "Catalogue", en: "Portfolio" },
+  eyebrow: { fr: "Catalogue", en: "Catalogue" },
   h1: { fr: "Nos produits", en: "Our products" },
   lead: {
-    fr: "Appsgard édite des produits numériques à destination du sport amateur, des collectivités, des passionnés de technologie et des communautés de joueurs. Chaque produit dispose de sa propre identité et, lorsqu'il est disponible, de son propre site.",
-    en: "Appsgard publishes digital products for grassroots sport, local authorities, technology enthusiasts and gaming communities. Each product has its own identity and, once available, its own website.",
+    fr: "Sport amateur, collectivités, joueurs sur Windows, recherche en orchestration : chaque produit Appsgard répond à un besoin précis et garde son identité propre.",
+    en: "Grassroots sport, local authorities, Windows gamers, orchestration research: each Appsgard product meets a specific need and keeps its own identity.",
   },
   statusTitle: { fr: "Où en est chaque produit ?", en: "Where does each product stand?" },
   statusText: {
@@ -44,22 +46,37 @@ export function page(lang) {
     ${pageHero({ lang, eyebrow: t(c.eyebrow, lang), title: t(c.h1, lang), lead: t(c.lead, lang), crumbs })}
     <section class="section">
       <div class="wrap">
-        <div class="grid grid--2">
-          ${products.map((p, i) => productCard(p, lang, { headingLevel: 2, delay: (i % 2) + 1 }))}
+        <div class="product-rows">
+          ${products.map(
+            (p, i) => html`<article class="card card--interactive product-row reveal" data-theme="${p.theme}" aria-labelledby="row-${p.id}">
+              <div class="product-row__body">
+                <div class="card__top">
+                  <div class="mark-row">${productMark(p, 52)}<p class="card__kicker">${t(p.category, lang)}</p></div>
+                  ${statusBadge(p.status, lang)}
+                </div>
+                <h2 id="row-${p.id}"><a class="card__link" href="${p.routes[lang]}">${p.name}</a></h2>
+                <p class="card__tagline">${t(p.tagline, lang)}</p>
+                <p>${t(p.summary, lang)}</p>
+                <p class="card__footer"><span class="link-arrow" aria-hidden="true">${t(ui.discover, lang)} ${p.name} ${icon("arrow")}</span></p>
+              </div>
+              <div class="product-row__media">${productMedia(p, lang, { context: "row" })}</div>
+            </article>`
+          )}
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="status-title">
-      <div class="wrap wrap--narrow">
-        ${sectionHead({ title: t(c.statusTitle, lang), text: t(c.statusText, lang), id: "status-title" })}
-        ${notice(html`<ul>
-          ${c.legend.map(([kind, text]) => html`<li><span class="status status--${kind}">${t(c.statusLabels[kind], lang)}</span> ${t(text, lang)}</li>`)}
-        </ul>`)}
+    <section class="section section--band" aria-labelledby="status-title">
+      <div class="wrap">
+        ${sectionHead({ eyebrow: t({ fr: "Transparence", en: "Transparency" }, lang), title: t(c.statusTitle, lang), text: t(c.statusText, lang), layout: "split", id: "status-title" })}
+        <ul class="status-legend">
+          ${c.legend.map(([kind, text], i) => html`<li class="reveal reveal--d${i + 1}">${badge(kind, t(c.statusLabels[kind], lang))}<p>${t(c.statusLabels[kind], lang)} : ${t(text, lang)}</p></li>`)}
+        </ul>
       </div>
     </section>
     ${cta({
-      title: t({ fr: "Une idée de collaboration ?", en: "An idea for working together?" }, lang),
-      text: t({ fr: "Clubs, collectivités et partenaires : parlons de vos besoins.", en: "Clubs, local authorities and partners: let's talk about your needs." }, lang),
+      eyebrow: t({ fr: "Collaborer", en: "Work together" }, lang),
+      title: t({ fr: "Un besoin proche de l'un de nos produits ?", en: "A need close to one of our products?" }, lang),
+      text: t({ fr: "Clubs, collectivités et partenaires : décrivez-nous votre contexte, nous vous dirons honnêtement si nous pouvons vous aider.", en: "Clubs, local authorities and partners: tell us about your context and we'll tell you honestly whether we can help." }, lang),
       actions: html`<a class="btn btn--primary" href="${href("contact", lang)}">${icon("mail")} ${t(ui.contact, lang)}</a>`,
     })}
   `;

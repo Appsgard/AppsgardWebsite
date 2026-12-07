@@ -318,12 +318,12 @@ export const products = [
     custom: true, // page dédiée : src/pages/squadmaster.mjs (référencement préservé)
     routes: { fr: "/squadmaster", en: "/en/squadmaster" },
     updated: "2026-12-07",
-    status: { kind: "available", label: { fr: "Disponible · Open source", en: "Available · Open source" } },
+    status: { kind: "available", label: { fr: "Disponible · Gratuit", en: "Available · Free" } },
     category: { fr: "Application Windows", en: "Windows app" },
     tagline: { fr: "Organizer Dofus Unity pour le multicompte", en: "Dofus Unity organizer for multi-account play" },
     summary: {
-      fr: "Application Windows open source pour le multicompte Dofus Unity : gestion des fenêtres, raccourcis globaux, équipes, personnages et invitations de groupe.",
-      en: "Open-source Windows app for Dofus Unity multi-account play: window management, global hotkeys, teams, characters and group invitations.",
+      fr: "Application Windows gratuite pour le multicompte Dofus Unity : gestion des fenêtres, raccourcis globaux, équipes, personnages et invitations de groupe.",
+      en: "Free Windows app for Dofus Unity multi-account play: window management, global hotkeys, teams, characters and group invitations.",
     },
     site: { url: "https://github.com/Leidvor/SquadMaster", label: "GitHub" },
   },

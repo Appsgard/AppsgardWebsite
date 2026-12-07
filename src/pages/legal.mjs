@@ -5,7 +5,7 @@ import { t, ui } from "../lib/i18n.mjs";
 import { site } from "../data/site.mjs";
 import { href, routes } from "../data/routes.mjs";
 import { breadcrumbLd } from "../components/layout.mjs";
-import { pageHero, notice, extLink } from "../components/blocks.mjs";
+import { pageHero, callout, extLink } from "../components/blocks.mjs";
 
 const dateFmt = (iso, lang) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -27,7 +27,7 @@ function publisher(lang) {
     </dl>`;
   }
   return html`
-    ${notice(
+    ${callout(
       html`<p>${t(
         {
           fr: "Appsgard est aujourd'hui le nom d'un projet d'entreprise. La société par actions simplifiée unipersonnelle (SASU) Appsgard n'est pas encore immatriculée au registre du commerce et des sociétés : elle n'a pas encore d'existence juridique et ne dispose ni de numéro SIREN, ni de numéro RCS, ni de numéro de TVA intracommunautaire. Jusqu'à son immatriculation, le site est édité par le fondateur du projet, à titre personnel.",
@@ -35,7 +35,7 @@ function publisher(lang) {
         },
         lang
       )}</p>`,
-      { iconName: "info" }
+      { variant: "legal", iconName: "scale" }
     )}
     <h3 class="h3">${t({ fr: "Situation actuelle", en: "Current situation" }, lang)}</h3>
     <dl>
@@ -65,7 +65,7 @@ export function page(lang) {
       crumbs,
     })}
     <section class="section">
-      <div class="wrap">
+      <div class="wrap wrap--narrow">
         <div class="prose">
           <p class="small">${t({ fr: "Dernière mise à jour :", en: "Last updated:" }, lang)} ${dateFmt(site.legalUpdated, lang)}</p>
 

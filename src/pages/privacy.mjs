@@ -5,7 +5,7 @@ import { t, ui } from "../lib/i18n.mjs";
 import { site } from "../data/site.mjs";
 import { href, routes } from "../data/routes.mjs";
 import { breadcrumbLd } from "../components/layout.mjs";
-import { pageHero, notice, extLink } from "../components/blocks.mjs";
+import { pageHero, callout, extLink } from "../components/blocks.mjs";
 
 const dateFmt = (iso, lang) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -151,14 +151,14 @@ export function page(lang) {
   const content = html`
     ${pageHero({ lang, eyebrow: t(ui.information, lang), title: s.h1, lead: s.lead, crumbs })}
     <section class="section">
-      <div class="wrap">
+      <div class="wrap doc-layout">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">${s.toc}</h2>
+          <ol>${list.map((sec, i) => html`<li><a href="#${sec.id}">${i + 1}. ${sec.title}</a></li>`)}</ol>
+        </nav>
         <div class="prose">
           <p class="small">${s.updated} ${dateFmt(site.legalUpdated, lang)}</p>
-          ${notice(html`<p>${lang === "fr" ? "En résumé : aucun cookie, aucune mesure d'audience, aucune revente de données. Seuls les journaux techniques de l'hébergeur et les e-mails que vous nous envoyez sont traités." : "In short: no cookies, no audience measurement, no data resale. Only the host's technical logs and the emails you send us are processed."}</p>`, { iconName: "shield" })}
-          <nav class="toc" aria-labelledby="toc-title">
-            <p id="toc-title">${s.toc}</p>
-            <ol>${list.map((sec) => html`<li><a href="#${sec.id}">${sec.title}</a></li>`)}</ol>
-          </nav>
+          ${callout(html`<p>${lang === "fr" ? "En résumé : aucun cookie, aucune mesure d'audience, aucune revente de données. Seuls les journaux techniques de l'hébergeur et les e-mails que vous nous envoyez sont traités." : "In short: no cookies, no audience measurement, no data resale. Only the host's technical logs and the emails you send us are processed."}</p>`, { iconName: "shield" })}
           ${list.map((sec, i) => html`<h2 id="${sec.id}">${i + 1}. ${sec.title}</h2>${sec.body}`)}
         </div>
       </div>

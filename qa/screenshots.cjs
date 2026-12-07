@@ -25,6 +25,12 @@ const viewports = { mobile: { width: 390, height: 844 }, tablet: { width: 820, h
       page.on("pageerror", (e) => errors.push(e.message));
       await page.route("https://api.github.com/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ tag_name: "v2.0.0", assets: [{ name: "SquadMaster-v2.0.0-win-x64.zip", browser_download_url: "https://github.com/Leidvor/SquadMaster/releases/download/v2.0.0/SquadMaster-v2.0.0-win-x64.zip" }] }) }));
       await page.goto(base + p, { waitUntil: "networkidle" });
+      // Fait défiler la page pour charger les images différées (loading="lazy") avant la capture pleine page
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       const name = (p === "/" ? "home" : p.replace(/\//g, "_").replace(/^_|_$/g, "")) + `-${vpName}.png`;
       await page.screenshot({ path: path.join(out, name), fullPage: true });

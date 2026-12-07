@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Appsgard — design tokens
-   Les thèmes produits redéfinissent uniquement les variables --p-* :
-   un nouveau produit = un nouveau bloc [data-theme="…"] (voir bas de fichier).
+   Appsgard — design tokens (v2 « Forge numérique »)
+   Toutes les couleurs, tailles et durées du site sont définies ici.
+   Les produits ne redéfinissent que les variables --p-* (bas de fichier) :
+   ils gardent l'univers noir et or d'Appsgard et y apportent leur accent.
+   Documentation : docs/DESIGN-SYSTEM.md
    ========================================================================== */
 
 @font-face {
@@ -53,126 +55,153 @@
 :root {
   color-scheme: dark;
 
-  /* Palette Appsgard : noir profond & or */
-  --bg: #08090d;
-  --bg-2: #0d0f15;
-  --surface: #12141b;
-  --surface-2: #181b24;
-  --line: rgba(229, 184, 75, 0.14);
-  --line-strong: rgba(229, 184, 75, 0.32);
-  --gold-100: #f8e7b5;
-  --gold-300: #f0cd72;
-  --gold-400: #e5b84b;
-  --gold-500: #c9962e;
-  --gold-700: #7a5a17;
-  --ink: #efeae0;
-  --ink-2: #bdb6a8;
-  --ink-3: #8f897d;
-  --focus: #f0cd72;
+  /* Fonds : du plus profond au plus élevé */
+  --bg: #07080b;
+  --bg-1: #0a0c10;
+  --surface: #0f1217;
+  --surface-2: #141820;
+  --surface-3: #1b2029;
 
-  --grad-gold: linear-gradient(135deg, #f6dc8c 0%, #e5b84b 45%, #b9861f 100%);
+  /* Or Appsgard */
+  --gold-50: #fbf2d6;
+  --gold-200: #f4dc93;
+  --gold-300: #eccb6c;
+  --gold-400: #e3b54b;
+  --gold-500: #c9972f;
+  --gold-600: #9a6f1e;
+  --gold-700: #5e4310;
+  --grad-gold: linear-gradient(135deg, #f7e2a0 0%, #e8bc52 42%, #b9861f 100%);
+  --grad-gold-text: linear-gradient(100deg, #f9e7ae 0%, #e9c15a 45%, #c38e25 100%);
+
+  /* Texte */
+  --ink: #f2ede3;
+  --ink-2: #c4bdaf;
+  --ink-3: #958e80;
+
+  /* Traits */
+  --line: rgba(227, 181, 75, 0.13);
+  --line-2: rgba(227, 181, 75, 0.3);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --focus: #f4dc93;
+
+  /* Couleurs fonctionnelles (badges de statut) */
+  --c-available: #6fd6a2;
+  --c-beta: var(--gold-300);
+  --c-development: #93b9ff;
+  --c-research: #c2b0ff;
+  --c-warning: #f0b45a;
 
   /* Typographie */
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Outfit", var(--font-sans);
-  --font-brand: "Cinzel", Georgia, serif;
-  --fs-xs: 0.78rem;
-  --fs-sm: 0.9rem;
+  --font-brand: "Cinzel", Georgia, "Times New Roman", serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
-  --fs-lg: 1.2rem;
-  --fs-xl: clamp(1.35rem, 1.1rem + 0.9vw, 1.65rem);
-  --fs-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-  --fs-3xl: clamp(2.2rem, 1.4rem + 3.4vw, 3.85rem);
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+  --fs-h4: 1.1875rem;
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --fs-h2: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
+  --fs-h1: clamp(2.375rem, 1.55rem + 3.4vw, 4.25rem);
+  --fs-display: clamp(2.625rem, 1.45rem + 4.9vw, 5.5rem);
+  --lh-tight: 1.08;
+  --lh-head: 1.18;
+  --lh-body: 1.65;
 
-  /* Espacements & formes */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 24px;
-  --radius-arch: 999px 999px var(--radius) var(--radius);
-  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-2: 0 30px 60px rgba(0, 0, 0, 0.5);
-  --max: 1160px;
-  --max-prose: 70ch;
-  --header-h: 68px;
+  /* Espacements (échelle 4 px) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --s-8: 2.5rem;
+  --s-9: 3rem;
+  --s-10: 4rem;
+  --section: clamp(3.5rem, 2.4rem + 4vw, 6rem);
+  --section-tight: clamp(2.5rem, 1.9rem + 2.5vw, 4rem);
+
+  /* Mise en page */
+  --wrap: 1320px;
+  --wrap-narrow: 840px;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --header-h: 76px;
+  --measure: 68ch;
+
+  /* Formes */
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  --r-arch: 50% 50% var(--r) var(--r) / 34% 34% var(--r) var(--r);
+
+  /* Ombres et lueurs */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 30px 70px rgba(0, 0, 0, 0.55);
+  --glow-gold: 0 0 0 1px rgba(227, 181, 75, 0.35), 0 18px 50px rgba(227, 181, 75, 0.12);
+
+  /* Mouvement */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+  --t: 280ms;
+  --t-slow: 750ms;
 
-  /* Thème produit par défaut = Appsgard */
-  --p-bg: var(--surface);
-  --p-bg-2: var(--surface-2);
-  --p-ink: var(--ink);
-  --p-ink-2: var(--ink-2);
-  --p-accent: var(--gold-400);
-  --p-accent-ink: #1a1305;
-  --p-line: var(--line);
-  --p-glow: rgba(229, 184, 75, 0.18);
-  --p-on-dark: var(--gold-300); /* accent lisible sur fond sombre */
+  /* Accent produit par défaut = Appsgard */
+  --p-accent: var(--gold-300); /* texte, icônes et traits sur fond sombre */
+  --p-fill: var(--gold-400); /* fond des boutons produit */
+  --p-on-fill: #1a1304; /* texte sur --p-fill */
+  --p-tint: rgba(227, 181, 75, 0.07);
+  --p-line: rgba(227, 181, 75, 0.28);
+  --p-glow: rgba(227, 181, 75, 0.2);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-h: 66px;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   Thèmes produits
+   Accents produits — chaque produit garde sa couleur, dans l'univers Appsgard
    -------------------------------------------------------------------------- */
 
-/* LeBanc — vert profond & crème (charte lebanc.app) */
+/* LeBanc — vert de la charte lebanc.app */
 [data-theme="lebanc"] {
-  --p-bg: #f6f3eb;
-  --p-bg-2: #ece6d6;
-  --p-ink: #173f30;
-  --p-ink-2: #3d5a4c;
-  --p-accent: #1b4d3a;
-  --p-accent-ink: #ffffff;
-  --p-soft: #6f9b75;
-  --p-line: rgba(27, 77, 58, 0.16);
-  --p-glow: rgba(111, 155, 117, 0.35);
-  --p-on-dark: #9cc9a2;
+  --p-accent: #79d3a4;
+  --p-fill: #1f5a43;
+  --p-on-fill: #ffffff;
+  --p-tint: rgba(121, 211, 164, 0.07);
+  --p-line: rgba(121, 211, 164, 0.3);
+  --p-glow: rgba(121, 211, 164, 0.2);
 }
 
-/* LeParvis — thème neutre aux couleurs d'Appsgard, dans l'attente de sa charte
-   officielle (fichiers à récupérer, voir docs/LEPARVIS-IDENTITE.md). */
+/* LeParvis — accent Appsgard neutre, dans l'attente de sa charte officielle
+   (fichiers à récupérer : docs/LEPARVIS-IDENTITE.md). */
 [data-theme="leparvis"] {
-  --p-bg: #0d0f15;
-  --p-bg-2: #12141b;
-  --p-ink: #efeae0;
-  --p-ink-2: #bdb6a8;
-  --p-accent: #e5b84b;
-  --p-accent-ink: #08090d;
-  --p-soft: #c9962e;
-  --p-line: rgba(229, 184, 75, 0.16);
-  --p-glow: rgba(229, 184, 75, 0.18);
-  --p-on-dark: #f0cd72;
+  --p-accent: var(--gold-300);
+  --p-fill: var(--gold-400);
+  --p-on-fill: #1a1304;
 }
 
-/* Lorkan — nuit & signal */
+/* Lorkan — signal turquoise (projet interne) */
 [data-theme="lorkan"] {
-  --p-bg: #0b1020;
-  --p-bg-2: #121a33;
-  --p-ink: #e7ecf8;
-  --p-ink-2: #a5b0c9;
-  --p-accent: #5eead4;
-  --p-accent-ink: #04201c;
-  --p-soft: #8b7cf6;
-  --p-line: rgba(94, 234, 212, 0.18);
-  --p-glow: rgba(94, 234, 212, 0.18);
-  --p-on-dark: #5eead4;
+  --p-accent: #7fe3d3;
+  --p-fill: #17625a;
+  --p-on-fill: #ffffff;
+  --p-tint: rgba(127, 227, 211, 0.06);
+  --p-line: rgba(127, 227, 211, 0.28);
+  --p-glow: rgba(127, 227, 211, 0.18);
 }
 
-/* SquadMaster — anthracite, émeraude & or (charte de l'application) */
+/* SquadMaster — émeraude de l'application */
 [data-theme="squadmaster"] {
-  --p-bg: #171a21;
-  --p-bg-2: #1e232d;
-  --p-ink: #e8ecf1;
-  --p-ink-2: #aab3c2;
-  --p-accent: #10b981;
-  --p-accent-ink: #03241a;
-  --p-soft: #c8a247;
-  --p-line: rgba(16, 185, 129, 0.2);
-  --p-glow: rgba(16, 185, 129, 0.16);
-  --p-on-dark: #34d399;
+  --p-accent: #4fd59a;
+  --p-fill: #157a52;
+  --p-on-fill: #ffffff;
+  --p-tint: rgba(79, 213, 154, 0.06);
+  --p-line: rgba(79, 213, 154, 0.28);
+  --p-glow: rgba(79, 213, 154, 0.18);
 }
