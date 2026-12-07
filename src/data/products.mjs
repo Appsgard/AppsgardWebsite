@@ -47,8 +47,8 @@ export const products = [
       image: "/og/lebanc.png",
     },
     intro: {
-      fr: "LeBanc simplifie le quotidien des clubs et des associations sportives. Les dirigeants gèrent leurs équipes, les entraîneurs préparent matchs et entraînements, les joueurs et les parents savent où et quand être présents — sans jongler entre messageries, tableurs et appels. Et parce que le public fait aussi la vie du club, il a lui aussi sa place sur LeBanc.",
-      en: "LeBanc makes day-to-day life easier for sports clubs and associations. Officials manage their teams, coaches prepare matches and training sessions, and players and parents know where and when to show up — without juggling group chats, spreadsheets and phone calls. And because the public is part of club life too, it has its place on LeBanc as well.",
+      fr: "LeBanc simplifie le quotidien des clubs et des associations sportives. Les dirigeants gèrent leurs équipes, les entraîneurs préparent matchs et entraînements, les joueurs et les parents savent où et quand être présents — sans jongler entre messageries, tableurs et appels. Et parce que le public fait aussi la vie du club, un rôle Public lui est dédié.",
+      en: "LeBanc makes day-to-day life easier for sports clubs and associations. Officials manage their teams, coaches prepare matches and training sessions, and players and parents know where and when to show up — without juggling group chats, spreadsheets and phone calls. And because the public is part of club life too, a dedicated Public role is there for them.",
     },
     audiencesTitle: { fr: "Une place pour chacun", en: "A place for everyone" },
     audiences: [
@@ -86,10 +86,10 @@ export const products = [
       },
       {
         icon: "flag",
-        title: { fr: "Supporters et public", en: "Supporters and the public" },
+        title: { fr: "Public", en: "Public" },
         text: {
-          fr: "Proches, supporters, habitants : le public fait vivre le club, LeBanc lui fait aussi une place.",
-          en: "Family, friends, supporters, locals: the public brings a club to life, and LeBanc makes room for them too.",
+          fr: "Un rôle dédié aux supporters, aux proches et aux curieux pour suivre la vie du club. Les clubs publics ont aussi une fiche consultable sans compte.",
+          en: "A dedicated role for supporters, family and curious fans to follow club life. Public clubs also have a page anyone can view without an account.",
         },
       },
     ],

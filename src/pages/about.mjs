@@ -102,7 +102,7 @@ export function page(lang) {
     </section>
 
     ${cta({
-      eyebrow: t({ fr: "Échanger", en: "Get in touch" }, lang),
+      eyebrow: t({ fr: "Contact", en: "Contact" }, lang),
       title: t({ fr: "Envie d'échanger avec nous ?", en: "Would you like to talk to us?" }, lang),
       text: t({ fr: "Partenariats, presse, collectivités ou clubs : chaque message est lu par une personne.", en: "Partnerships, press, local authorities or clubs: every message is read by a person." }, lang),
       actions: html`<a class="btn btn--primary" href="${href("contact", lang)}">${icon("mail")} ${t(ui.contact, lang)}</a>

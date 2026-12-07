@@ -99,11 +99,11 @@ const c = {
     },
   ],
 
-  ctaEyebrow: { fr: "Échanger", en: "Get in touch" },
-  ctaTitle: { fr: "Un club, une collectivité, une question ?", en: "A club, a local authority, a question?" },
+  ctaEyebrow: { fr: "Contact", en: "Contact" },
+  ctaTitle: { fr: "Une question sur nos produits ?", en: "A question about our products?" },
   ctaText: {
-    fr: "Écrivez-nous : vous serez lu et recevrez une réponse personnelle, pas un message automatique.",
-    en: "Write to us: a real person will read your message and reply personally.",
+    fr: "Écrivez-nous : chaque message est lu par une personne, qui vous répond directement.",
+    en: "Write to us: every message is read by a person, who replies to you directly.",
   },
   ctaContact: { fr: "Nous écrire", en: "Write to us" },
   ctaSupport: { fr: "Assistance produits", en: "Product support" },
