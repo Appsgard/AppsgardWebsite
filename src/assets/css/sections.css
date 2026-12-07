@@ -828,42 +828,6 @@
    Projets d'atelier (page Produits)
    -------------------------------------------------------------------------- */
 
-.lab-feature {
-  display: grid;
-  padding: 0;
-  overflow: hidden;
-  margin-bottom: var(--s-6);
-}
-
-.lab-feature__media {
-  background: #1d3348;
-  border-bottom: 1px solid var(--line);
-}
-
-.lab-feature__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.lab-feature__body {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-}
-
-@media (min-width: 900px) {
-  .lab-feature {
-    grid-template-columns: 1.15fr 1fr;
-  }
-
-  .lab-feature__media {
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
-}
-
 .lab-grid {
   list-style: none;
   padding: 0;
@@ -873,36 +837,71 @@
 .lab-card {
   display: flex;
   flex-direction: column;
+  padding: var(--s-5) 0 0;
+  font-size: var(--fs-sm);
 }
 
 .lab-card__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3);
-  flex-wrap: wrap;
-  margin-bottom: var(--s-5);
+  gap: var(--s-4);
+}
+
+.lab-card__top .icon-tile,
+.lab-card__thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.lab-card__thumb {
+  width: 96px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: #1d3348;
+}
+
+.lab-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 55%;
+  transform: scale(1.35);
+}
+
+.lab-card__meta {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+.lab-card__meta .card__kicker {
+  margin: 0;
 }
 
 .lab-card h3 {
-  font-size: var(--fs-h4);
+  margin-top: var(--s-3);
+  font-size: var(--fs-base);
 }
 
 .lab-card .card__text {
-  margin-top: var(--s-3);
+  margin-top: var(--s-2);
 }
 
 .lab-card__note {
-  margin-top: var(--s-3);
+  margin-top: var(--s-2);
   font-size: var(--fs-xs);
   color: var(--ink-3);
 }
 
 .lab-card__foot {
   margin-top: auto;
-  padding-top: var(--s-5);
+  padding-top: var(--s-4);
   display: grid;
-  gap: var(--s-4);
+  justify-items: start;
+  gap: var(--s-3);
 }
 
 .lab-tags {
@@ -922,9 +921,6 @@
   color: var(--ink-2);
 }
 
-.lab-card__cta {
-  justify-self: start;
-}
 
 /* Listes en grille / en ligne : pas d'espacement vertical hérité de « li + li » (base.css) */
 .lab-grid > li,
