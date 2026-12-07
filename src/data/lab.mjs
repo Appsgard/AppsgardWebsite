@@ -14,6 +14,18 @@ export const labProjects = [
     },
     tech: ["Three.js", "WebGL", "JavaScript"],
     status: { kind: "neutral", label: { fr: "Projet personnel", en: "Personal project" } },
+    note: {
+      fr: "Reconstitution d'amateur, non affiliée à Peugeot.",
+      en: "Hobbyist reconstruction, not affiliated with Peugeot.",
+    },
+    // Capture réelle : rendu local de dist/ (tools/sources/atelier103-app.png → tools/images.py atelier103).
+    media: {
+      src: "img/atelier103-1200.webp",
+      srcset: [["img/atelier103-640.webp", 640], ["img/atelier103-1200.webp", 1200]],
+      width: 1200,
+      height: 667,
+      alt: { fr: "Capture de la maquette 3D de l'Atelier 103 : le cyclomoteur assemblé, vu de trois quarts", en: "Screenshot of the Atelier 103 3D model: the assembled moped in three-quarter view" },
+    },
   },
   {
     id: "skullking",

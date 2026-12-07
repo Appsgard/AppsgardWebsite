@@ -9,6 +9,7 @@ import { pageHero, cta, sectionHead, statusBadge, badge } from "../components/bl
 import { productMark } from "../components/marks.mjs";
 import { productMedia } from "../components/visuals.mjs";
 import { labProjects } from "../data/lab.mjs";
+import { asset } from "../lib/assets.mjs";
 
 const c = {
   title: { fr: "Produits — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard", en: "Products — LeBanc, LeParvis, Lorkan, SquadMaster | Appsgard" },
@@ -47,6 +48,23 @@ const c = {
   },
 };
 
+function labBody(l, lang) {
+  return html`<div class="lab-card__top">
+      <div class="icon-tile">${icon(l.icon)}</div>
+      ${badge(l.status.kind, t(l.status.label, lang))}
+    </div>
+    <p class="card__kicker">${t(l.kicker, lang)}</p>
+    <h3 id="lab-${l.id}">${t(l.name, lang)}</h3>
+    <p class="card__text">${t(l.text, lang)}</p>
+    ${l.note ? html`<p class="lab-card__note">${t(l.note, lang)}</p>` : ""}
+    <div class="lab-card__foot">
+      <ul class="lab-tags" role="list" aria-label="${t({ fr: "Technologies", en: "Technologies" }, lang)}">
+        ${l.tech.map((x) => html`<li>${x}</li>`)}
+      </ul>
+      ${l.link ? html`<a class="link-arrow" href="${href(l.link.route, lang)}">${t(l.link.label, lang)} ${icon("arrow")}</a>` : ""}
+    </div>`;
+}
+
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function page(lang) {
@@ -77,24 +95,15 @@ export function page(lang) {
     <section class="section" aria-labelledby="lab-title">
       <div class="wrap">
         ${sectionHead({ eyebrow: t(c.labEyebrow, lang), title: t(c.labTitle, lang), text: t(c.labText, lang), layout: "split", id: "lab-title" })}
-        <ul class="grid grid--3 lab-grid" role="list">
-          ${labProjects.map(
-            (l, i) => html`<li class="card card--quiet lab-card reveal reveal--d${i + 1}">
-              <div class="lab-card__top">
-                <div class="icon-tile">${icon(l.icon)}</div>
-                ${badge(l.status.kind, t(l.status.label, lang))}
-              </div>
-              <p class="card__kicker">${t(l.kicker, lang)}</p>
-              <h3>${t(l.name, lang)}</h3>
-              <p class="card__text">${t(l.text, lang)}</p>
-              ${l.note ? html`<p class="lab-card__note">${t(l.note, lang)}</p>` : ""}
-              <div class="lab-card__foot">
-                <ul class="lab-tags" role="list" aria-label="${t({ fr: "Technologies", en: "Technologies" }, lang)}">
-                  ${l.tech.map((x) => html`<li>${x}</li>`)}
-                </ul>
-                ${l.link ? html`<a class="link-arrow" href="${href(l.link.route, lang)}">${t(l.link.label, lang)} ${icon("arrow")}</a>` : ""}
-              </div>
-            </li>`
+        ${labProjects.filter((l) => l.media).map((l) => html`<article class="card lab-feature reveal" aria-labelledby="lab-${l.id}">
+          <div class="lab-feature__media">
+            <img src="${asset(l.media.src)}" srcset="${l.media.srcset.map(([f, w]) => `${asset(f)} ${w}w`).join(", ")}" sizes="(min-width: 1000px) 620px, 92vw" width="${l.media.width}" height="${l.media.height}" alt="${t(l.media.alt, lang)}" loading="lazy" decoding="async" />
+          </div>
+          <div class="lab-feature__body">${labBody(l, lang, "h3")}</div>
+        </article>`)}
+        <ul class="grid grid--2 lab-grid" role="list">
+          ${labProjects.filter((l) => !l.media).map(
+            (l, i) => html`<li class="card card--quiet lab-card reveal reveal--d${i + 1}">${labBody(l, lang, "h3")}</li>`
           )}
         </ul>
       </div>

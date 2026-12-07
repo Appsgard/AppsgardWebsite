@@ -144,12 +144,21 @@ def leparvis():
     Image.open(SRC / "leparvis-og-image.png").convert("RGB").save(PUB / "og" / "leparvis.png", optimize=True)
 
 
+def atelier103():
+    """Capture réelle de l'Atelier 103 (Leidvor/atelier-103-t16, rendu local) recadrée sur la maquette."""
+    shot = Image.open(SRC / "atelier103-app.png").convert("RGB")  # 3200×2000 (2x)
+    crop = shot.crop((660, 500, 2460, 1500))  # 1800×1000
+    for w in (1200, 640):
+        h = round(crop.height * w / crop.width)
+        save_webp(crop.resize((w, h), Image.LANCZOS), IMG / f"atelier103-{w}.webp", 84)
+
+
 if __name__ == "__main__":
     import sys
     (PUB / "og").mkdir(exist_ok=True)
     only = sys.argv[1:]
     steps = {"emblem": None, "banner": banner, "lebanc": lebanc, "lebanc_captures": lebanc_captures,
-             "lebanc_icon": lebanc_icon, "squadmaster": squadmaster, "leparvis": leparvis}
+             "lebanc_icon": lebanc_icon, "squadmaster": squadmaster, "leparvis": leparvis, "atelier103": atelier103}
     if not only or "emblem" in only:
         favicons(emblem())
     for name, fn in steps.items():
