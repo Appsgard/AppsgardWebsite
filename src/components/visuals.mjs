@@ -9,7 +9,8 @@
 import { html, raw } from "../lib/html.mjs";
 import { asset } from "../lib/assets.mjs";
 import { t } from "../lib/i18n.mjs";
-import { lorkanSvg, leparvisLogo } from "./marks.mjs";
+import { leparvisLogo } from "./marks.mjs";
+import { brain, brainLinks } from "../data/lorkan-brain.mjs";
 
 /* ------------------------------------------------------------------------
    Décors
@@ -149,8 +150,85 @@ export function productMedia(p, lang, { context = "card" } = {}) {
     case "leparvis":
       return html`<div class="logo-plate">${leparvisLogo({ width: 320, lang, sizes: "(min-width: 760px) 320px, 70vw" })}</div>`;
     case "lorkan":
-      return html`<div class="arch arch--art arch--logo">${lorkanSvg(160, "art art--logo")}</div>`;
+      return html`<div class="brain-plate">${lorkanBrain(lang, { id: `lb-${context}` })}</div>`;
     default:
       throw new Error(`Pas de visuel pour ${p.id}`);
   }
+}
+
+/* --------------------------------------------------------------------------
+   Lorkan : illustration du « cerveau » (composants nommés, sans détail d'infrastructure)
+   -------------------------------------------------------------------------- */
+
+const BRAIN_OUTLINE =
+  "M120 200C100 150 120 95 175 75C215 50 275 40 330 48C400 55 460 80 490 125C515 165 505 210 475 230C460 240 440 240 425 238C400 250 380 262 350 262C320 290 270 300 225 290C185 282 160 262 158 245C140 240 125 225 120 200Z";
+const BRAIN_CEREBELLUM = "M425 238C470 234 498 254 488 280C478 302 432 302 410 287C398 276 404 254 425 238Z";
+const BRAIN_STEM = "M372 266C378 296 380 322 374 356M404 272C400 300 400 326 406 356";
+const BRAIN_FOLDS = [
+  "M172 240C228 222 290 214 352 204",
+  "M336 50C322 92 344 128 322 186",
+  "M150 132C176 128 190 146 214 140",
+  "M140 188C166 182 178 198 204 194",
+  "M226 64C238 86 232 106 250 120",
+  "M276 52C282 76 272 96 286 112",
+  "M398 64C386 88 398 108 384 126",
+  "M464 104C440 110 430 128 410 128",
+  "M494 172C468 166 456 182 432 180",
+  "M222 268C246 256 268 262 290 250",
+  "M420 262C440 258 462 262 482 270",
+  "M414 278C436 276 458 280 476 288",
+];
+
+/**
+ * @param {"fr"|"en"} lang
+ * @param {{ id?: string, labels?: boolean, className?: string }} opts
+ */
+export function lorkanBrain(lang, { id = "lb", labels = true, className = "" } = {}) {
+  const byId = Object.fromEntries(brain.map((n) => [n.id, n]));
+  const names = brain.map((n) => n.name).join(", ");
+  const label = t(
+    {
+      fr: `Illustration du cerveau de Lorkan : Odin au centre, relié à ${names}. Bifröst, hors du cerveau, est le seul pont vers l'extérieur.`,
+      en: `Illustration of Lorkan's brain: Odin at the centre, linked to ${names}. Bifröst, outside the brain, is the only bridge to the outside.`,
+    },
+    lang
+  );
+  const heimdall = byId.heimdall;
+  const bifrost = byId.bifrost;
+  return html`<svg class="brain${className ? ` ${className}` : ""}" viewBox="0 0 600 380" role="img" aria-label="${label}" focusable="false">
+    <defs>
+      <radialGradient id="${id}-glow" cx="50%" cy="46%" r="55%">
+        <stop offset="0" stop-color="#e6b345" stop-opacity=".22" />
+        <stop offset="1" stop-color="#e6b345" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="${id}-bridge" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#e6b345" />
+        <stop offset="1" stop-color="#7fb4e6" />
+      </linearGradient>
+    </defs>
+    <rect width="600" height="380" fill="#031226" />
+    <ellipse cx="310" cy="175" rx="250" ry="165" fill="url(#${id}-glow)" />
+    <g fill="none" stroke="#e6b345" stroke-linecap="round">
+      <path d="${BRAIN_OUTLINE}" stroke-width="2.5" stroke-opacity=".75" />
+      <path d="${BRAIN_CEREBELLUM}" stroke-width="2.2" stroke-opacity=".6" />
+      <path d="${BRAIN_STEM}" stroke-width="2.2" stroke-opacity=".6" />
+      ${BRAIN_FOLDS.map((d, i) => html`<path d="${d}" stroke-width="${i < 2 ? 1.8 : 1.3}" stroke-opacity="${i < 2 ? 0.38 : 0.22}" />`)}
+    </g>
+    <g stroke="#e6b345" stroke-width="1.3" stroke-opacity=".55">
+      ${brainLinks.map(([a, b]) => html`<line x1="${byId[a].x}" y1="${byId[a].y}" x2="${byId[b].x}" y2="${byId[b].y}" />`)}
+    </g>
+    <path d="M${heimdall.x} ${heimdall.y}Q${heimdall.x + 70} ${heimdall.y - 10} ${bifrost.x} ${bifrost.y}" fill="none" stroke="url(#${id}-bridge)" stroke-width="2" stroke-dasharray="5 6" />
+    ${brain.map((n) =>
+      n.core
+        ? html`<g><circle cx="${n.x}" cy="${n.y}" r="26" fill="#e6b345" fill-opacity=".14" /><circle cx="${n.x}" cy="${n.y}" r="15" fill="#e6b345" /><circle cx="${n.x}" cy="${n.y}" r="6" fill="#031226" /></g>`
+        : html`<g><circle cx="${n.x}" cy="${n.y}" r="9" fill="#031226" stroke="${n.outside ? "#7fb4e6" : "#e6b345"}" stroke-width="2.2" /><circle cx="${n.x}" cy="${n.y}" r="3.2" fill="${n.outside ? "#7fb4e6" : "#e6b345"}" /></g>`
+    )}
+    ${labels
+      ? html`<g class="brain__labels" aria-hidden="true" fill="#f3e9cf" text-anchor="middle">
+          ${brain.map(
+            (n) => html`<text x="${n.x}" y="${n.core ? n.y + 46 : n.outside ? n.y - 17 : n.y + 27}" font-size="${n.core ? 17 : 13}" font-weight="${n.core ? 700 : 600}">${n.name}</text>`
+          )}
+        </g>`
+      : ""}
+  </svg>`;
 }

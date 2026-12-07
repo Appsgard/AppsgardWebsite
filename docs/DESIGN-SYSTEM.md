@@ -69,7 +69,7 @@ Chaque produit reste dans l'univers sombre Appsgard et n'apporte que son accent,
 - **LeBanc** : uniquement des **captures réelles** du site public lebanc.app (sources dans `tools/sources/`, conversion par `tools/images.py`). Les captures de l'application connectée restent à fournir.
 - **SquadMaster** : capture réelle de la fenêtre principale.
 - **LeParvis** : logo et icône officiels (PNG du dossier `branding/` du dépôt `Appsgard/LeParvis`), présentés sur une plaque crème (`.logo-plate`) conforme à la version claire validée. Les SVG du dépôt sont marqués « à valider » et ne sont pas utilisés. Mise à jour : `bash tools/sync-leparvis.sh && python3 tools/images.py leparvis`.
-- **Lorkan** : logo officiel (copie de référence `tools/sources/lorkan-logo.svg`). Aucun élément d'architecture n'est montré.
+- **Lorkan** : logo officiel (copie de référence `tools/sources/lorkan-logo.svg`) dans l'en-tête de page. Les vignettes et la section « Le cerveau de Lorkan » utilisent l'illustration `lorkanBrain()` (`src/components/visuals.mjs`, données dans `src/data/lorkan-brain.mjs`) : noms des composants et rôle en une ligne, tirés du README de `Leidvor/lorkan-core`. Jamais de machine, fournisseur, modèle, identifiant, port ni état de déploiement.
 - Toute maquette fictive est proscrite (l'ancien `device.mjs` a été supprimé).
 
 ## Mouvement

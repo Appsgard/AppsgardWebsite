@@ -7,7 +7,8 @@ import { href } from "../data/routes.mjs";
 import { icon } from "../components/icons.mjs";
 import { breadcrumb, breadcrumbLd } from "../components/layout.mjs";
 import { productMark, lorkanSvg, leparvisLogo } from "../components/marks.mjs";
-import { decor, lebancDuo, lebancFeaturesShot } from "../components/visuals.mjs";
+import { brain } from "../data/lorkan-brain.mjs";
+import { decor, lebancDuo, lebancFeaturesShot, lorkanBrain } from "../components/visuals.mjs";
 import { sectionHead, statusBadge, badge, featureGrid, callout, productCard, extLink, mailto, cta } from "../components/blocks.mjs";
 
 const L = {
@@ -121,6 +122,26 @@ export function page(p, lang) {
             : featureGrid(p.features, lang, { columns: featureCols })}
         </div>
       </section>
+
+      ${p.id === "lorkan"
+        ? html`<section class="section" aria-labelledby="brain-title">
+            <div class="wrap">
+              ${sectionHead({
+                eyebrow: t({ fr: "Sous le capot", en: "Under the hood" }, lang),
+                title: t({ fr: "Le cerveau de Lorkan", en: "Lorkan's brain" }, lang),
+                text: t({ fr: "Chaque fonction est confiée à un composant au nom tiré de la mythologie nordique. Odin planifie, les autres exécutent, contrôlent et se souviennent.", en: "Each function is handled by a component named after Norse mythology. Odin plans; the others execute, check and remember." }, lang),
+                layout: "split",
+                id: "brain-title",
+              })}
+              <div class="brain-figure">
+                <div class="brain-plate reveal">${lorkanBrain(lang, { id: "lb-page" })}</div>
+                <ul class="brain-legend reveal reveal--d1" role="list">
+                  ${brain.map((n) => html`<li><strong>${n.name}</strong><span>${t(n.role, lang)}</span></li>`)}
+                </ul>
+              </div>
+            </div>
+          </section>`
+        : ""}
 
       ${p.availability
         ? html`<section class="section" aria-labelledby="availability-title">

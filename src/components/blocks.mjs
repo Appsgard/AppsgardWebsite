@@ -32,7 +32,7 @@ export function statusBadge(status, lang) {
 /** Carte produit : visuel représentatif + identité + statut ; carte entière cliquable. */
 export function productCard(p, lang, { headingLevel = 3, delay = 0 } = {}) {
   const H = `h${headingLevel}`;
-  const mediaClass = { lorkan: " card__media--art", leparvis: " card__media--plate" }[p.id] ?? "";
+  const mediaClass = { lorkan: " card__media--brain", leparvis: " card__media--plate" }[p.id] ?? "";
   return html`<article class="card card--product card--interactive reveal${delayClass(delay)}" data-theme="${p.theme}">
     <div class="card__media${mediaClass}">${productMedia(p, lang)}</div>
     <div class="card__body">
