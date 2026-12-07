@@ -564,7 +564,7 @@
   width: min(280px, 70%);
 }
 
-.product-row__media .frame {
+.product-row__media > .frame {
   width: 100%;
 }
 
@@ -774,4 +774,8 @@
   #btn-download {
     width: 100%;
   }
+}
+
+.product-row__media .duo .frame--phone {
+  right: 0;
 }

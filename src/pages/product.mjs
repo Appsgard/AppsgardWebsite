@@ -94,7 +94,7 @@ export function page(p, lang) {
     <div data-theme="${p.theme}">
       ${p.notice
         ? html`<section class="section section--tight">
-            <div class="wrap">${callout(html`<p><strong>${t(L.status, lang)} : ${t(p.status.label, lang)}.</strong> ${t(p.notice, lang)}</p>`, { variant: p.status.kind === "research" ? "legal" : "info" })}</div>
+            <div class="wrap">${callout(html`<p><strong>${t(L.status, lang)}${lang === "fr" ? " :" : ":"} ${t(p.status.label, lang)}.</strong> ${t(p.notice, lang)}</p>`, { variant: p.status.kind === "research" ? "legal" : "info" })}</div>
           </section>`
         : ""}
 

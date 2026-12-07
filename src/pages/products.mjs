@@ -40,6 +40,8 @@ const c = {
   },
 };
 
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export function page(lang) {
   const crumbs = [{ label: t(c.h1, lang), href: href("products", lang) }];
   const content = html`
@@ -69,7 +71,7 @@ export function page(lang) {
       <div class="wrap">
         ${sectionHead({ eyebrow: t({ fr: "Transparence", en: "Transparency" }, lang), title: t(c.statusTitle, lang), text: t(c.statusText, lang), layout: "split", id: "status-title" })}
         <ul class="status-legend">
-          ${c.legend.map(([kind, text], i) => html`<li class="reveal reveal--d${i + 1}">${badge(kind, t(c.statusLabels[kind], lang))}<p>${t(c.statusLabels[kind], lang)} : ${t(text, lang)}</p></li>`)}
+          ${c.legend.map(([kind, text], i) => html`<li class="reveal reveal--d${i + 1}">${badge(kind, t(c.statusLabels[kind], lang))}<p>${cap(t(text, lang))}</p></li>`)}
         </ul>
       </div>
     </section>

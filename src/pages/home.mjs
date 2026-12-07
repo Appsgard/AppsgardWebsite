@@ -33,9 +33,9 @@ const c = {
   railLabel: { fr: "Les produits Appsgard", en: "Appsgard products" },
 
   forgeEyebrow: { fr: "La forge", en: "The forge" },
-  forgeTitle: { fr: "Forging the future of apps", en: "Forging the future of apps" },
+  forgeTitle: { fr: "Forger l'avenir des applications", en: "Forging the future of apps" },
   forgeText: {
-    fr: "Notre devise depuis les débuts d'Appsgard. Un éditeur ne livre pas un projet puis s'en va : il garde la main sur ses produits, les fait évoluer avec leurs utilisateurs et répond de leur qualité.",
+    fr: "« Forging the future of apps » : notre devise depuis les débuts d'Appsgard. Un éditeur ne livre pas un projet puis s'en va : il garde la main sur ses produits, les fait évoluer avec leurs utilisateurs et répond de leur qualité.",
     en: "Our motto since Appsgard began. A publisher doesn't hand over a project and walk away: it owns its products, evolves them with their users and answers for their quality.",
   },
   pillars: [
@@ -157,7 +157,7 @@ export function page(lang) {
         </figure>
         <div class="reveal reveal--d1">
           <p class="eyebrow">${t(c.forgeEyebrow, lang)}</p>
-          <h2 id="forge-title" lang="en">${t(c.forgeTitle, lang)}</h2>
+          <h2 id="forge-title">${t(c.forgeTitle, lang)}</h2>
           <p class="lead">${t(c.forgeText, lang)}</p>
           <ul class="pillars">
             ${c.pillars.map(
@@ -175,7 +175,7 @@ export function page(lang) {
           <article class="card card--accent feature-product reveal" data-theme="lebanc" aria-labelledby="lebanc-title">
             <div class="feature-product__body">
               <p class="card__kicker">${t(c.featuredKicker, lang)}</p>
-              <div class="lebanc-wordmark">${lebancLogo({ width: 280 })}</div>
+              <div class="lebanc-wordmark">${lebancLogo({ width: 280, lang })}</div>
               <h3 id="lebanc-title">${t(c.featuredTitle, lang)}</h3>
               <p>${t(lebanc.summary, lang)}</p>
               <ul class="checklist">

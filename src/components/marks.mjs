@@ -44,10 +44,10 @@ export function productMark(product, size = 56) {
   }
 }
 
-export function lebancLogo({ width = 360, eager = false, className = "" } = {}) {
+export function lebancLogo({ width = 360, eager = false, className = "", lang = "fr" } = {}) {
   const h = Math.round((width * 213) / 720);
   return html`<picture>
     <source type="image/webp" srcset="${asset("img/lebanc-logo-360.webp")} 360w, ${asset("img/lebanc-logo-720.webp")} 720w" sizes="${width}px" />
-    <img class="${className}" src="${asset("img/lebanc-logo-360.png")}" width="${width}" height="${h}" alt="LeBanc — Tout le monde a sa place sur LeBanc" ${raw(eager ? "" : 'loading="lazy"')} decoding="async" />
+    <img class="${className}" src="${asset("img/lebanc-logo-360.png")}" width="${width}" height="${h}" alt="${lang === "fr" ? "Logo LeBanc — Tout le monde a sa place sur LeBanc" : "LeBanc logo — “Tout le monde a sa place sur LeBanc” (Everyone has their place on the bench)"}" ${raw(eager ? "" : 'loading="lazy"')} decoding="async" />
   </picture>`;
 }
