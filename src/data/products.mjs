@@ -88,8 +88,8 @@ export const products = [
         icon: "flag",
         title: { fr: "Public", en: "Public" },
         text: {
-          fr: "Un compte personnel, même sans club : découvrir les clubs publics, leurs prochains matchs, leurs résultats et leurs annonces. Dans un club, le rôle Public permet de le suivre sans rôle sportif.",
-          en: "A personal account, even without a club: discover public clubs, their upcoming matches, results and announcements. Inside a club, the Public role lets you follow it without a sporting role.",
+          fr: "Suivre les clubs publics : matchs, résultats et annonces, même sans club.",
+          en: "Follow public clubs: matches, results and announcements, even without a club.",
         },
       },
     ],
