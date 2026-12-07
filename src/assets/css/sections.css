@@ -925,3 +925,9 @@
 .lab-card__cta {
   justify-self: start;
 }
+
+/* Listes en grille / en ligne : pas d'espacement vertical hérité de « li + li » (base.css) */
+.lab-grid > li,
+.lab-tags li {
+  margin-top: 0;
+}
