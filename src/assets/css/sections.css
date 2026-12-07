@@ -897,11 +897,12 @@
 }
 
 .lab-card__foot {
-  margin-top: auto;
+  margin: auto 0 0;
   padding-top: var(--s-4);
-  display: grid;
-  justify-items: start;
-  gap: var(--s-3);
+}
+
+.lab-card .lab-tags {
+  margin-top: var(--s-4);
 }
 
 .lab-tags {

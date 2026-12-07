@@ -61,13 +61,15 @@ function labBody(l, lang) {
     <h3 id="lab-${l.id}">${t(l.name, lang)}</h3>
     <p class="card__text">${t(l.text, lang)}</p>
     ${l.note ? html`<p class="lab-card__note">${t(l.note, lang)}</p>` : ""}
-    <div class="lab-card__foot">
-      <ul class="lab-tags" role="list" aria-label="${t({ fr: "Technologies", en: "Technologies" }, lang)}">
-        ${l.tech.map((x) => html`<li>${x}</li>`)}
-      </ul>
-      ${l.url ? extLink(l.url, html`${t(l.urlLabel, lang)} ${icon("external")}`, lang, { className: "link-arrow" }) : ""}
-      ${l.link ? html`<a class="link-arrow" href="${href(l.link.route, lang)}">${t(l.link.label, lang)} ${icon("arrow")}</a>` : ""}
-    </div>`;
+    <ul class="lab-tags" role="list" aria-label="${t({ fr: "Technologies", en: "Technologies" }, lang)}">
+      ${l.tech.map((x) => html`<li>${x}</li>`)}
+    </ul>
+    ${l.url || l.link
+      ? html`<p class="lab-card__foot">
+          ${l.url ? extLink(l.url, html`${t(l.urlLabel, lang)} ${icon("external")}`, lang, { className: "link-arrow" }) : ""}
+          ${l.link ? html`<a class="link-arrow" href="${href(l.link.route, lang)}">${t(l.link.label, lang)} ${icon("arrow")}</a>` : ""}
+        </p>`
+      : ""}`;
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
