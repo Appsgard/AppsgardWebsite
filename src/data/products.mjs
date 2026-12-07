@@ -88,8 +88,8 @@ export const products = [
         icon: "flag",
         title: { fr: "Public", en: "Public" },
         text: {
-          fr: "Un rôle dédié aux supporters, aux proches et aux curieux pour suivre la vie du club. Les clubs publics ont aussi une fiche consultable sans compte.",
-          en: "A dedicated role for supporters, family and curious fans to follow club life. Public clubs also have a page anyone can view without an account.",
+          fr: "Un compte personnel, même sans club : découvrir les clubs publics, leurs prochains matchs, leurs résultats et leurs annonces. Dans un club, le rôle Public permet de le suivre sans rôle sportif.",
+          en: "A personal account, even without a club: discover public clubs, their upcoming matches, results and announcements. Inside a club, the Public role lets you follow it without a sporting role.",
         },
       },
     ],
