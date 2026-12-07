@@ -30,6 +30,7 @@ Lecture appliquée au site :
 - Appsgard n'a pas d'activité commerciale immatriculée et ne vend rien sur appsgard.com. Le site présente toutefois des produits dans une **démarche entrepreneuriale**, et LeBanc est en bêta publique : un juge pourrait qualifier l'activité de **professionnelle**.
 - Le **nom du directeur de la publication** n'est donc pas strictement exigé dans le régime non professionnel, mais il l'est dans le régime professionnel. Je l'ai **publié** (Lucas Gourmelon), conformément à votre décision : c'est l'option prudente, sans inconvénient, et elle se modifie sur une ligne (`currentPublisher` / `publicationDirector` dans `site.mjs`).
 - ⚠️ **Écart résiduel** : dans le régime professionnel, la loi exige aussi **domicile et téléphone**, que vous n'avez pas validés. Trois options, à décider (de préférence avec votre conseil) :
+  > **Décision du 8/12/2026 : publier une adresse et un numéro** (option 2). En attente des valeurs à publier.
   1. **Statu quo jusqu'à l'immatriculation** : nom publié, adresse et téléphone non publiés. Le risque est faible et la durée courte (au plus quelques semaines) ;
   2. publier une **adresse de correspondance** et un numéro que vous acceptez de rendre publics. Une domiciliation payante est exclue, faute de budget ;
   3. assumer le **régime non professionnel** jusqu'à l'immatriculation. Le nom resterait publié, ce qui est autorisé.
@@ -84,6 +85,21 @@ DNS : MX OVH (mx1/mx2/mx3.mail.ovh.net) et SPF `v=spf1 include:mx.ovh.com -all`.
    - Autre correctif : ajouter `include:_spf.google.com` au SPF. C'est une modification DNS, à décider par vous.
 3. Facultatif et gratuit : ajouter un enregistrement DMARC en surveillance, `_dmarc.appsgard.com TXT "v=DMARC1; p=none"`. Modification DNS, non réalisée.
 
+### Correctifs DNS décidés (8/12/2026) — à saisir chez OVH
+
+Vous répondez depuis Gmail (« Envoyer en tant que ») : le SPF doit autoriser Google. Dans l'espace client OVH → Noms de domaine → appsgard.com → Zone DNS :
+
+1. **Modifier** l'enregistrement TXT SPF existant (ne pas en créer un second : un domaine ne doit avoir qu'un seul SPF) :
+   - avant : `v=spf1 include:mx.ovh.com -all`
+   - après : `v=spf1 include:mx.ovh.com include:_spf.google.com -all`
+2. **Ajouter** un TXT sur le sous-domaine `_dmarc` :
+   - `v=DMARC1; p=none; adkim=r; aspf=r`
+   - `p=none` = surveillance seulement : rien n'est bloqué. On pourra passer à `quarantine` après quelques semaines sans problème.
+3. Ne rien toucher d'autre : MX, redirections et enregistrements `google-site-verification` restent tels quels.
+4. Test après propagation (jusqu'à 24 h) : répondre depuis Gmail à une adresse externe, ouvrir « Afficher l'original », vérifier `SPF: PASS` et `DMARC: PASS`.
+
+Coût : nul.
+
 ## Licence SquadMaster
 
-Le dépôt n'a pas de fichier LICENSE et contient 637 portraits appartenant à Ankama. L'étude complète et la recommandation figurent dans [`LICENCE-SQUADMASTER.md`](LICENCE-SQUADMASTER.md). Aucune licence n'a été ajoutée. Le site indique seulement que la réutilisation du code « est régie par les conditions indiquées dans son dépôt ».
+Le dépôt n'a pas de fichier LICENSE et contient 637 portraits appartenant à Ankama. L'étude complète et la recommandation figurent dans [`LICENCE-SQUADMASTER.md`](LICENCE-SQUADMASTER.md). **Décision du 8/12/2026 : GPL-3.0.** Branche `licence-gpl-sans-portraits` du dépôt `Leidvor/SquadMaster` : LICENSE, THIRD-PARTY-NOTICES.md, portraits retirés du dépôt et de l'exécutable (téléchargement facultatif sur le poste de l'utilisateur). À compiler, fusionner et republier. Le site indique seulement que la réutilisation du code « est régie par les conditions indiquées dans son dépôt ».

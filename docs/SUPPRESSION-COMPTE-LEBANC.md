@@ -31,6 +31,45 @@
 - La suppression du compte entraîne celle des **données associées**. Toute rétention (sécurité, fraude, obligations légales) doit être justifiée et annoncée.
 - Une page qui se contente d'afficher une adresse e-mail est fréquemment refusée. Préférez un **formulaire** ou une page connectée qui déclenche réellement la demande.
 
+## Décision et activation (8/12/2026)
+
+**Décision du PO** : suppression **immédiate**, sans délai de grâce (`GraceDays = 0`). Le code existe déjà (front `account-deletion-page`, API JF-40 dans `Appsgard/LeBancApi`, voir `docs/AccountErasureJF40.md`) ; il est désactivé par configuration. L'activation se fait **uniquement dans Railway** (aucune valeur n'est commitée), puis un redéploiement.
+
+### Variables Railway — service API
+
+| Variable | Valeur | Remarque |
+|---|---|---|
+| `auth0_spa_client_id` | identifiant du client SPA Auth0 | Public. Sans lui, la réauthentification est refusée et le parcours est bloqué. |
+| `auth0_native_client_ids` | identifiants des clients natifs (iOS/Android) | Public, si l'application mobile utilise ses propres clients. |
+| `Auth0Management__Domain` / `__ClientId` / `__Audience` | client M2M Auth0 avec le droit `delete:users` | À créer dans Auth0 (gratuit). |
+| `Auth0Management__ClientSecret` | secret du client M2M | **Secret.** |
+| `Auth0Management__AccountDeletion__Enabled` | `true` | Supprime l'identité chez Auth0. Sans elle, l'anonymisation (temps 2) ne se déclenche jamais. |
+| `Auth0Management__AccountDeletion__WorkerEnabled` | `true` | Reprise automatique en cas d'échec réseau. |
+| `LeBanc__AccountErasure__Enabled` | `true` | Interrupteur général. |
+| `LeBanc__AccountErasure__EffectiveFromUtc` | date et heure d'activation, ex. `2026-12-08T00:00:00Z` | Seules les suppressions confirmées après cette date sont traitées. |
+| `LeBanc__AccountErasure__GraceDays` | `0` | Décision : immédiat. |
+| `LeBanc__AccountErasure__WorkerEnabled` | `true` | Reprise toutes les 6 h. |
+| `LeBanc__AccountErasure__LedgerPath` | chemin d'un fichier sur un volume persistant | Registre d'effacement (rejoué après une restauration de sauvegarde). |
+| `LeBanc__AccountErasure__LedgerKey` | 32 caractères aléatoires ou plus | **Secret.** À conserver hors base et hors sauvegarde (gestionnaire de mots de passe). |
+
+### Variable Railway — service web
+
+| Variable | Valeur |
+|---|---|
+| `APP_ACCOUNT_DELETION_ENABLED` | `true` |
+
+### Vérification après déploiement
+
+1. Avec un compte de test : Profil → Supprimer le compte → réauthentification → phrase de confirmation.
+2. Le compte disparaît d'Auth0, et la demande passe à `completed` puis `identity_anonymized_at_utc` est rempli.
+3. Les comptes **déjà supprimés** avant l'activation ne sont pas traités automatiquement : commande `erase-deleted-accounts --include-before-policy` (simulation d'abord), à lancer seulement après décision.
+
+### Reste à faire après activation
+
+- **Page web publique** de suppression sur lebanc.app (exigence Google, section 2 ci-dessous), à déclarer dans la Play Console.
+- **Politique de confidentialité de LeBanc** : annoncer la suppression immédiate, ce qui est conservé (identifiant opaque, historique sportif anonymisé, preuve de la demande) et la durée des sauvegardes (environ 3 mois de rotation).
+- Sur appsgard.com, la FAQ `/support#suppression-compte` pourra alors pointer vers le parcours réel.
+
 ## Spécification proposée pour LeBanc
 
 ### 1. Dans l'application (iOS, Android, web)

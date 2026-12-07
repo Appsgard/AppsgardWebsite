@@ -16,6 +16,8 @@
 | **`SquadMaster/Assets/faces/`** | **637 portraits de classes Dofus** téléchargés depuis `static.souff.fr` par `tools/Sync-FaceAssets.ps1`. Ce sont des **œuvres d'Ankama**, protégées par le droit d'auteur, qui ne vous appartiennent pas. |
 | Marques | « Dofus » est une marque d'Ankama. L'usage descriptif (« pour Dofus Unity ») est admis ; il ne faut ni logo Ankama ni laisser croire à un partenariat. |
 
+> **Décision du 8/12/2026 : GPL-3.0, portraits retirés.** Mise en œuvre sur la branche `licence-gpl-sans-portraits` de `Leidvor/SquadMaster` (commit `fad0faf`). Une fois fusionnée et l'exécutable republié sans portraits, le site pourra de nouveau dire « open source » (retirer la règle correspondante de `scripts/check.mjs`).
+
 ## Points bloquants avant toute licence
 
 1. **Portraits Ankama.** Une licence libre sur le dépôt laisserait croire que ces images sont réutilisables, ce qui est faux. Options :
