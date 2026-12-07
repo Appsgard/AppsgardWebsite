@@ -1,7 +1,17 @@
 # Prévisualisation, liaison GitHub ↔ Netlify et déploiement
 
-> **Rien n'a été déployé en production.** La refonte est sur la branche `lorkan/loving-cerf-rh9yo0`, en pull request brouillon [Appsgard/AppsgardWebsite#3](https://github.com/Appsgard/AppsgardWebsite/pull/3), non fusionnée.
-> Toutes les actions ci-dessous sont **à votre main**. Aucune ne génère de coût : offre gratuite Netlify, aucun achat.
+> **État au 7/12/2026** : la liaison GitHub → Netlify est **rétablie**. `main` (commit `3cca196`) a été publié en production. La publication automatique est active et les Deploy Previews sont activées pour toutes les PR vers `main`.
+
+## Fonctionnement définitif
+
+| Événement | Effet Netlify |
+|---|---|
+| Ouverture ou mise à jour d'une **pull request vers `main`** | **Deploy Preview** automatique (`deploy-preview-<n>--<site>.netlify.app`), sans impact sur appsgard.com |
+| **Push ou merge sur `main`** | **Publication automatique en production** sur appsgard.com |
+
+Conséquence : **ne rien pousser ni fusionner sur `main` sans validation de la Deploy Preview**. La refonte (PR [#3](https://github.com/Appsgard/AppsgardWebsite/pull/3)) reste en brouillon jusqu'à votre accord.
+
+Les sections 1 et 2 ci-dessous documentent la remise en service (historique).
 
 ## 1. Diagnostic : conséquences du transfert du dépôt
 
