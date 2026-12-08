@@ -73,6 +73,11 @@ function sections(lang) {
             ? "Si vous nous écrivez, nous traitons votre adresse e-mail, votre nom s'il est indiqué et le contenu de votre message, uniquement pour vous répondre et assurer le suivi de votre demande. Base légale : intérêt légitime à répondre aux sollicitations ou, le cas échéant, mesures précontractuelles. Durée : trois ans à compter du dernier échange, sauf obligation légale contraire."
             : "If you write to us, we process your email address, your name if provided and the content of your message, solely to reply and follow up on your request. Legal basis: legitimate interest in answering enquiries or, where applicable, pre-contractual measures. Retention: three years from the last exchange, unless the law requires otherwise."
         }</p>
+        <p>${
+          fr
+            ? "Nos réponses sont envoyées par l'intermédiaire de Brevo. Elles contiennent une petite image invisible et des liens de suivi qui nous indiquent si, et quand, le message a été ouvert ou un lien cliqué. Cette information sert uniquement au suivi de votre demande. Vous pouvez l'empêcher en bloquant l'affichage automatique des images dans votre messagerie, ou nous demander de ne pas l'utiliser à votre égard en écrivant à"
+            : "Our replies are sent through Brevo. They contain a small invisible image and tracking links that tell us whether, and when, the message was opened or a link was clicked. This information is used solely to follow up on your request. You can prevent it by blocking automatic image loading in your email client, or ask us not to use it for you by writing to"
+        } ${privacyMail}.</p>
         <h3>${fr ? "c) Page SquadMaster" : "c) SquadMaster page"}</h3>
         <p>${
           fr
@@ -97,7 +102,7 @@ function sections(lang) {
           <li>${fr ? "Netlify, Inc. (hébergement du site, États-Unis) ;" : "Netlify, Inc. (website hosting, United States);"}</li>
           <li>${fr ? "OVHcloud (nom de domaine et acheminement des e-mails, France) ;" : "OVHcloud (domain name and email routing, France);"}</li>
           <li>${fr ? "Google (messagerie recevant les e-mails adressés à Appsgard) ;" : "Google (mailbox receiving emails sent to Appsgard);"}</li>
-          <li>${fr ? "Brevo (Sendinblue SAS, envoi des réponses d'Appsgard par e-mail, France) ;" : "Brevo (Sendinblue SAS, sending Appsgard's email replies, France);"}</li>
+          <li>${fr ? "Brevo (Sendinblue SAS, envoi des réponses d'Appsgard par e-mail et suivi de leur ouverture, France) ;" : "Brevo (Sendinblue SAS, sending Appsgard's email replies and tracking their opening, France);"}</li>
           <li>${fr ? "GitHub, Inc. (uniquement sur la page SquadMaster, voir ci-dessus)." : "GitHub, Inc. (only on the SquadMaster page, see above)."}</li>
         </ul>`,
     },
