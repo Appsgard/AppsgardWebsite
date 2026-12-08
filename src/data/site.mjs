@@ -49,7 +49,7 @@ export const site = {
   },
 
   // Dernière mise à jour des documents juridiques
-  legalUpdated: "2026-12-07",
+  legalUpdated: "2026-12-08",
 };
 
 /** Contrôle de cohérence : empêche de publier une version "immatriculée" incomplète. */

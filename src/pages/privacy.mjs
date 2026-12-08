@@ -97,6 +97,7 @@ function sections(lang) {
           <li>${fr ? "Netlify, Inc. (hébergement du site, États-Unis) ;" : "Netlify, Inc. (website hosting, United States);"}</li>
           <li>${fr ? "OVHcloud (nom de domaine et acheminement des e-mails, France) ;" : "OVHcloud (domain name and email routing, France);"}</li>
           <li>${fr ? "Google (messagerie recevant les e-mails adressés à Appsgard) ;" : "Google (mailbox receiving emails sent to Appsgard);"}</li>
+          <li>${fr ? "Brevo (Sendinblue SAS, envoi des réponses d'Appsgard par e-mail, France) ;" : "Brevo (Sendinblue SAS, sending Appsgard's email replies, France);"}</li>
           <li>${fr ? "GitHub, Inc. (uniquement sur la page SquadMaster, voir ci-dessus)." : "GitHub, Inc. (only on the SquadMaster page, see above)."}</li>
         </ul>`,
     },
