@@ -3,8 +3,7 @@
 // l'URL canonique, les balises Open Graph / Twitter, les données structurées et les textes
 // de la page historique (commit 3cca196). Toute modification doit être faite en connaissance
 // de cause — `npm run check` vérifie ces invariants.
-// Seul écart volontaire : « open source » remplacé par « gratuit » tant que la licence et les
-// ressources tierces ne sont pas clarifiées (docs/LICENCE-SQUADMASTER.md).
+// Licence GPL-3.0 publiée le 8/12/2026 (v2.0.1) : « open source » est de nouveau affiché.
 import { html, raw } from "../lib/html.mjs";
 import { t, ui } from "../lib/i18n.mjs";
 import { asset } from "../lib/assets.mjs";
@@ -23,9 +22,9 @@ const DISCORD = "https://discord.gg/9C4y6Tyuex";
 export const SEO_FR = {
   title: "SquadMaster - Organizer Dofus Unity et outil multicompte | Appsgard",
   description:
-    "SquadMaster est un organizer Dofus Unity gratuit pour Windows : fenêtres, raccourcis, équipes et invitations, alternative à Dofus Organizer et nAiO.",
+    "SquadMaster est un organizer Dofus Unity open source pour Windows : fenêtres, raccourcis, équipes et invitations, alternative à Dofus Organizer et nAiO.",
   social:
-    "SquadMaster est un organizer Dofus Unity gratuit pour Windows : gestion des fenêtres, raccourcis globaux, équipes, personnages et invitations de groupe. Une alternative moderne à Dofus Organizer et nAiO Organizer.",
+    "SquadMaster est un organizer Dofus Unity open source pour Windows : gestion des fenêtres, raccourcis globaux, équipes, personnages et invitations de groupe. Une alternative moderne à Dofus Organizer et nAiO Organizer.",
   canonical: "https://appsgard.com/squadmaster",
   image: "https://appsgard.com/Logo_v4.png",
 };
@@ -36,7 +35,7 @@ export const JSONLD_FR = {
   name: "SquadMaster",
   alternateName: ["Squad Master", "SquadMasters", "Organizer Dofus", "Dofus Organizer alternative", "nAiO Organizer alternative"],
   description:
-    "SquadMaster est un organizer Dofus Unity gratuit pour Windows, pensé pour le multicompte : gestion des fenêtres, raccourcis globaux, personnages, équipes et invitations de groupe.",
+    "SquadMaster est un organizer Dofus Unity open source pour Windows, pensé pour le multicompte : gestion des fenêtres, raccourcis globaux, personnages, équipes et invitations de groupe.",
   applicationCategory: "GameApplication",
   operatingSystem: "Windows 10, Windows 11",
   isAccessibleForFree: true,
@@ -51,14 +50,14 @@ export const JSONLD_FR = {
 const SEO_EN = {
   title: "SquadMaster - Dofus Unity organizer and multi-account tool | Appsgard",
   description:
-    "SquadMaster is a free Dofus Unity organizer for Windows: windows, hotkeys, teams and invitations, an alternative to Dofus Organizer and nAiO.",
+    "SquadMaster is a free, open-source Dofus Unity organizer for Windows: windows, hotkeys, teams and invitations, an alternative to Dofus Organizer and nAiO.",
   social:
-    "SquadMaster is a free Dofus Unity organizer for Windows: window management, global hotkeys, teams, characters and group invitations. A modern alternative to Dofus Organizer and nAiO Organizer.",
+    "SquadMaster is a free, open-source Dofus Unity organizer for Windows: window management, global hotkeys, teams, characters and group invitations. A modern alternative to Dofus Organizer and nAiO Organizer.",
 };
 
 const C = {
   fr: {
-    lead: html`SquadMaster est un organizer Dofus Unity gratuit pour <strong>Windows</strong>, pensé
+    lead: html`SquadMaster est un organizer Dofus Unity open source pour <strong>Windows</strong>, pensé
           pour les joueurs multicompte. Il permet de gérer les fenêtres, les personnages, les équipes,
           les <strong>raccourcis globaux</strong> et les invitations de groupe. C’est une alternative
           moderne à Dofus Organizer et nAiO Organizer, développée par Appsgard.`,
@@ -110,7 +109,7 @@ const C = {
     altText: html`Beaucoup de joueurs Dofus multicompte ont utilisé ou recherchent encore Dofus Organizer,
             nAiO ou nAiO Organizer pour gérer leurs fenêtres, raccourcis et personnages.
             SquadMaster répond au même besoin pour <strong>Dofus Unity</strong>, avec une application
-            Windows récente, gratuite et pensée pour les usages actuels du multicompte.`,
+            Windows récente, open source et pensée pour les usages actuels du multicompte.`,
     disclaimer: `SquadMaster n’est pas affilié à Ankama, Dofus Organizer ou nAiO. Il s’agit d’un outil
             indépendant développé par Appsgard.`,
     faqTitle: "Questions fréquentes",
@@ -119,12 +118,12 @@ const C = {
               fenêtres, les raccourcis, les personnages, les équipes et les invitations en
               multicompte — une alternative moderne, pas un remplaçant officiel de Dofus Organizer.`],
       ["SquadMaster remplace-t-il nAiO Organizer ?", `SquadMaster peut répondre aux mêmes usages courants (fenêtres, raccourcis, personnages,
-              équipes) sur Dofus Unity. C’est une alternative récente et gratuite, sans lien avec
+              équipes) sur Dofus Unity. C’est une alternative récente et open source, sans lien avec
               nAiO ou nAiO Organizer.`],
       ["SquadMaster fonctionne-t-il avec Dofus Unity ?", `Oui. SquadMaster détecte les clients Dofus Unity ouverts sur Windows et s’appuie sur le
               titre des fenêtres pour identifier les personnages connectés.`],
-      ["SquadMaster est-il gratuit ?", `Oui. SquadMaster est gratuit. Le code source et les releases sont
-              disponibles sur GitHub.`],
+      ["SquadMaster est-il gratuit ?", `Oui. SquadMaster est open source et gratuit. Le code source et les releases sont
+              disponibles sur GitHub. Il est distribué sous licence GPL-3.0.`],
       ["SquadMaster est-il lié à Ankama ?", `Non. SquadMaster n’est pas affilié à Ankama. C’est un outil indépendant développé par
               Appsgard pour faciliter le multicompte sur Dofus Unity.`],
     ],
@@ -138,7 +137,7 @@ const C = {
     helpText: html`Signalez un problème sur ${raw(`<a href="${GH}/issues" rel="noopener noreferrer" target="_blank">GitHub</a>`)} ou rejoignez la communauté sur ${raw(`<a href="${DISCORD}" rel="noopener noreferrer" target="_blank">Discord</a>`)}. Pensez à joindre le paquet support généré par l’application.`,
   },
   en: {
-    lead: html`SquadMaster is a free Dofus Unity organizer for <strong>Windows</strong>, built for
+    lead: html`SquadMaster is a free, open-source Dofus Unity organizer for <strong>Windows</strong>, built for
           multi-account players. It manages windows, characters, teams, <strong>global hotkeys</strong>
           and group invitations. It is a modern alternative to Dofus Organizer and nAiO Organizer,
           developed by Appsgard.`,
@@ -187,7 +186,7 @@ const C = {
     altTitle: "A modern alternative to Dofus Organizer and nAiO Organizer",
     altText: html`Many multi-account Dofus players have used, or are still looking for, Dofus Organizer,
             nAiO or nAiO Organizer to manage their windows, hotkeys and characters. SquadMaster
-            meets the same need for <strong>Dofus Unity</strong>, with a recent, free Windows
+            meets the same need for <strong>Dofus Unity</strong>, with a recent, free and open-source Windows
             app designed for today's multi-account play.`,
     disclaimer: `SquadMaster is not affiliated with Ankama, Dofus Organizer or nAiO. It is an independent
             tool developed by Appsgard.`,
@@ -197,12 +196,12 @@ const C = {
               hotkeys, characters, teams and invitations when multi-boxing — a modern alternative,
               not an official replacement for Dofus Organizer.`],
       ["Does SquadMaster replace nAiO Organizer?", `SquadMaster covers the same everyday needs (windows, hotkeys, characters, teams) on
-              Dofus Unity. It is a recent, free alternative, unrelated to nAiO or nAiO
+              Dofus Unity. It is a recent, free and open-source alternative, unrelated to nAiO or nAiO
               Organizer.`],
       ["Does SquadMaster work with Dofus Unity?", `Yes. SquadMaster detects Dofus Unity clients running on Windows and uses window
               titles to identify the logged-in characters.`],
-      ["Is SquadMaster free?", `Yes. SquadMaster is free. The source code and releases are available
-              on GitHub.`],
+      ["Is SquadMaster free?", `Yes. SquadMaster is free and open source. The source code and releases are available
+              on GitHub. It is distributed under the GPL-3.0 licence.`],
       ["Is SquadMaster linked to Ankama?", `No. SquadMaster is not affiliated with Ankama. It is an independent tool developed by
               Appsgard to make Dofus Unity multi-account play easier.`],
     ],
@@ -359,7 +358,7 @@ export function page(lang) {
         : {
             ...JSONLD_FR,
             description:
-              "SquadMaster is a free Dofus Unity organizer for Windows, built for multi-account play: window management, global hotkeys, characters, teams and group invitations.",
+              "SquadMaster is a free, open-source Dofus Unity organizer for Windows, built for multi-account play: window management, global hotkeys, characters, teams and group invitations.",
             url: "https://appsgard.com/en/squadmaster",
             inLanguage: "en",
           },

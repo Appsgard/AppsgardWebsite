@@ -89,8 +89,8 @@ export function page(lang) {
           )}</p>
           <p>${t(
             {
-              fr: "Le code source de SquadMaster est publié sur GitHub ; sa réutilisation est régie par les conditions indiquées dans son dépôt. Dofus et Ankama sont des marques de leurs propriétaires respectifs ; SquadMaster n'est ni affilié à Ankama ni approuvé par celle-ci.",
-              en: "SquadMaster's source code is published on GitHub; its reuse is governed by the terms stated in its repository. Dofus and Ankama are trademarks of their respective owners; SquadMaster is neither affiliated with nor endorsed by Ankama.",
+              fr: "Le code source de SquadMaster est publié sur GitHub sous licence GNU GPL v3.0. Les portraits de personnages qu'il contient sont des visuels propriété d'Ankama Games, exclus de cette licence. Dofus et Ankama sont des marques de leurs propriétaires respectifs ; SquadMaster n'est ni affilié à Ankama ni approuvé par celle-ci.",
+              en: "SquadMaster's source code is published on GitHub under the GNU GPL v3.0 licence. The character portraits it contains are visuals owned by Ankama Games and are excluded from this licence. Dofus and Ankama are trademarks of their respective owners; SquadMaster is neither affiliated with nor endorsed by Ankama.",
             },
             lang
           )}</p>

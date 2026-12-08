@@ -10,7 +10,7 @@
 | Captures 390 / 820 / 1440 px (`qa/screenshots.cjs`) | ✓ aucune erreur console, aucun débordement horizontal |
 | Lighthouse mobile (local) | perf 93–98, accessibilité, bonnes pratiques et SEO 100, CLS 0 |
 
-Écart volontaire sur SquadMaster : « open source » est remplacé par « gratuit » (voir `docs/LICENCE-SQUADMASTER.md`).
+SquadMaster : la page reprend à l'identique les textes historiques, « open source » compris (licence GPL-3.0 publiée le 8/12/2026, v2.0.1).
 
 
 ## Contrôles automatiques (`npm test`)
