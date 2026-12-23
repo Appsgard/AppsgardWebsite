@@ -8,6 +8,32 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# appsgard.fr et www.appsgard.fr renvoient définitivement vers la version française, chemin conservé.
+# Sans effet tant que ces deux adresses ne sont pas ajoutées au projet Netlify.
+[[redirects]]
+  from = "https://appsgard.fr/*"
+  to = "https://appsgard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.appsgard.fr/*"
+  to = "https://appsgard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://appsgard.fr/*"
+  to = "https://appsgard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.appsgard.fr/*"
+  to = "https://appsgard.com/:splat"
+  status = 301
+  force = true
+
 # Alias pratiques (les URL historiques / et /squadmaster sont servies telles quelles).
 [[redirects]]
   from = "/privacy"
