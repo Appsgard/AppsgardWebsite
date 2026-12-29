@@ -760,6 +760,13 @@
   width: 100%;
 }
 
+/* Petits écrans : place pour le haut du téléphone, coupé par le bord du cadre. */
+@media (max-width: 560px) {
+  .feature-product__media .duo {
+    padding-top: 12%;
+  }
+}
+
 #btn-download {
   white-space: normal;
   overflow-wrap: anywhere;
@@ -778,6 +785,19 @@
 
 .product-row__media .duo .frame--phone {
   right: 0;
+}
+
+/* Au doigt : 44 px de haut pour les listes de liens. */
+@media (max-width: 860px) {
+  .site-footer li a,
+  .breadcrumb a,
+  .toc a {
+    min-height: 44px;
+  }
+
+  .breadcrumb a {
+    min-width: 44px;
+  }
 }
 
 /* --------------------------------------------------------------------------

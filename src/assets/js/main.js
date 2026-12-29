@@ -22,6 +22,11 @@
         toggle.focus();
       }
     });
+    // Au clavier, sortir du menu le referme : sinon il cache l'élément actif.
+    panel.addEventListener("focusout", function (e) {
+      var next = e.relatedTarget;
+      if (next && next !== toggle && !panel.contains(next)) setOpen(false);
+    });
     window.matchMedia("(min-width: 861px)").addEventListener("change", function (mq) {
       if (mq.matches) setOpen(false);
     });

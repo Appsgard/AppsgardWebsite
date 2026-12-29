@@ -910,6 +910,11 @@ h3 > .card__link {
   transition: transform 900ms var(--ease);
 }
 
+/* Capture LeBanc : on garde le bord gauche, sinon les titres perdent leurs premières lettres. */
+.card--product[data-theme="lebanc"] .card__media img {
+  object-position: left top;
+}
+
 .card--product .card__media--art {
   display: grid;
   place-items: center;
@@ -1049,6 +1054,11 @@ h3 > .card__link {
   flex: none;
   margin-top: 0.15rem;
   color: var(--callout);
+}
+
+.prose + .callout,
+.meta-links + .callout {
+  margin-top: var(--s-5);
 }
 
 .callout > div > :last-child {
